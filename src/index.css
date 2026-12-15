@@ -1,0 +1,909 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #121212;
+  --color-primary-light: #242424;
+  --color-accent: #D4AF37;
+  /* Gold */
+  --color-accent-hover: #F3E5AB;
+  /* Light Gold */
+  --color-text: #FFFFFF;
+  --color-text-muted: #A0A0A0;
+  --color-background: #0A0A0A;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  /* Prevent horizontal overflow globally */
+  background-color: var(--color-background);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Premium Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Utilities */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Media Queries for Navbar */
+@media (min-width: 768px) {
+  .desktop-only-btn {
+    display: inline-flex !important;
+  }
+}
+
+/* Responsive Table Helper */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-menu {
+    display: none !important;
+  }
+}
+
+.desktop-only-btn {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
+
+.mobile-menu-btn {
+  display: block;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+@media (min-width: 992px) {
+  .desktop-menu {
+    display: flex !important;
+  }
+}
+
+/* Premium Navbar Dropdown */
+.nav-dropdown {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 2px solid var(--color-accent);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 3100;
+  animation: dropdownFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.dropdown-link {
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.dropdown-link:last-child {
+  border-bottom: none;
+}
+
+.dropdown-link:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--color-accent) !important;
+  padding-left: 1.8rem;
+  /* Subtle indent effect */
+}
+
+/* Rest of the styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Dropdown Styles */
+.dropdown-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+  /* To increase hover area */
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 220px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition-smooth);
+  padding: 0.5rem 0;
+  border-radius: 4px;
+  margin-top: -0.5rem;
+}
+
+.dropdown-container:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--color-accent);
+}
+
+/* Luxury Mobile Menu */
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #FFF;
+  cursor: pointer;
+  z-index: 3100;
+}
+
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 100px 2rem 40px;
+  gap: 1.5rem;
+  z-index: 3050;
+  overflow-y: auto;
+  animation: mobileSlideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes mobileSlideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.mobile-nav-link {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: #FFF;
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+  color: var(--color-accent);
+}
+
+/* Logo Styling */
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #FFF;
+  letter-spacing: 3px;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 1300px) {
+  .logo {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .mobile-toggle {
+    display: block !important;
+  }
+
+  .desktop-menu {
+    display: none !important;
+  }
+}
+
+/* Masonry Gallery Hover Effects */
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[style*="masonryItem"]:hover img {
+  transform: scale(1.1);
+}
+
+[style*="masonryItem"]:hover div[style*="overlay"] {
+  opacity: 1 !important;
+}
+
+[style*="masonryItem"]:hover svg {
+  transform: scale(1.1) !important;
+}
+
+[style*="masonryItem"]:hover div[style*="overlayContent"] {
+  transform: translateY(0) !important;
+}
+
+/* Admin Sidebar Styles */
+[style*='navItem']:hover,
+[style*='subNavItem']:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  color: var(--color-accent) !important;
+}
+
+[style*='navItem'] svg,
+[style*='subNavItem'] svg {
+  transition: transform 0.3s ease;
+}
+
+[style*='navItem']:hover svg {
+  transform: translateX(3px);
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 {
+  transition-delay: 0.15s;
+}
+
+.delay-2 {
+  transition-delay: 0.3s;
+}
+
+.delay-3 {
+  transition-delay: 0.45s;
+}
+
+/* Custom Luxury Interactions */
+.glass-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.glass-hover:hover {
+  border-color: var(--color-accent) !important;
+  transform: translateY(-10px) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.1) !important;
+}
+
+.glass-hover:hover div[style*="cardGlow"] {
+  opacity: 0.15 !important;
+}
+
+.testimonial-card:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(212, 175, 55, 0.3) !important;
+}
+
+.roomCard:hover div[style*="roomImage"] {
+  transform: scale(1.05);
+}
+
+.roomCard:hover div[style*="btnLine"] {
+  width: 100% !important;
+}
+
+.view-collection-btn:hover {
+  background-color: var(--color-accent) !important;
+  color: var(--color-primary) !important;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2) !important;
+}
+
+.view-collection-btn:hover svg {
+  transform: translateX(5px) !important;
+}
+
+.roomCard:hover span[style*="exploreBtn"] {
+  color: var(--color-accent) !important;
+}
+
+.feature-portal:hover div[style*="portalImage"] {
+  transform: scale(1.1);
+}
+
+.feature-portal:hover div[style*="portalBottomBar"] {
+  width: 100% !important;
+}
+
+.feature-portal:hover div[style*="portalIconBox"] {
+  background-color: var(--color-accent) !important;
+  color: #000 !important;
+  transform: translateY(-5px);
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* Print Styles for Dashboard Export */
+@media print {
+  @page {
+    size: A4 landscape !important;
+    margin: 0.75in !important;
+  }
+
+  body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Reset all potential container paddings for print */
+  .admin-dashboard-container,
+  div[style*="padding"],
+  div[style*="margin"] {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  aside, 
+  header, 
+  .no-print,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .admin-root {
+    padding: 0 !important;
+  }
+
+  /* Ensure the main content takes full width */
+  div[style*="marginLeft"] {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .glass {
+    background: white !important;
+    border: 1px solid #eee !important;
+    box-shadow: none !important;
+  }
+
+  svg {
+    filter: none !important;
+  }
+
+  /* Show only the print report during PDF export */
+  .admin-dashboard-container > *:not(.print-report) {
+    display: none !important;
+  }
+
+  .print-report {
+    display: block !important;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE OVERRIDES — Mobile-First Media Queries
+   These override inline JS styles that can't be targeted
+   by standard CSS. Breakpoints: 768px (tablet), 480px (phone)
+   ========================================================== */
+
+/* Prevent iOS Safari parallax blank-section bug */
+@media (max-width: 1024px) {
+  /* Kill fixed background-attachment on all section heroes */
+  section[style*="backgroundAttachment"],
+  header[style*="backgroundAttachment"] {
+    background-attachment: scroll !important;
+  }
+}
+
+/* ---- TABLET (≤ 992px) ---- */
+@media (max-width: 992px) {
+
+  /* NAVBAR top bar: hide on tablet to save space */
+  .navbar-topbar-hide { display: none !important; }
+
+  /* FOOTER: collapse 4-col grid to 2-col */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 3rem !important;
+  }
+
+  /* HOME — About & Dining: single column */
+  .about-grid,
+  .dining-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+
+  /* HOME — Mosaic section: stack vertically */
+  .mosaic-grid {
+    flex-direction: column !important;
+    min-height: auto !important;
+    gap: 3rem !important;
+  }
+  .mosaic-left {
+    width: 100% !important;
+    min-width: unset !important;
+    flex: unset !important;
+    height: 350px !important;
+  }
+
+  /* HOME — Visual story gallery: 2 cols */
+  .visual-story-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 220px !important;
+  }
+}
+
+/* ---- MOBILE (≤ 768px) ---- */
+@media (max-width: 768px) {
+
+  /* GLOBAL CONTAINER */
+  .container { padding: 0 1rem !important; }
+
+  /* FOOTER: single column */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+  .footer-bottom-links {
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+
+  /* HOME — Hero booking bar: stack vertically */
+  .booking-bar {
+    flex-direction: column !important;
+    max-width: 100% !important;
+    padding: 1rem !important;
+    gap: 0 !important;
+  }
+  .booking-divider { display: none !important; }
+  .booking-item {
+    width: 100% !important;
+    padding: 0.75rem 0.5rem !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  }
+  .booking-check-btn {
+    width: 100% !important;
+    margin-top: 0.75rem !important;
+  }
+
+  /* HOME — Stats: hide vertical dividers, allow wrap */
+  .stats-grid {
+    flex-wrap: wrap !important;
+    gap: 2rem !important;
+    justify-content: center !important;
+  }
+  .stat-divider { display: none !important; }
+
+  /* HOME — Visual story gallery: 1 col on mobile */
+  .visual-story-grid {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 200px !important;
+  }
+
+  /* HOME — Gallery header: stack */
+  .gallery-header-frame {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+
+  /* HOME — Rooms section header: stack */
+  .rooms-section-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.5rem !important;
+  }
+
+  /* ROOMS PAGE — Hero title too large */
+  .page-hero-title {
+    font-size: clamp(2rem, 8vw, 3.5rem) !important;
+  }
+
+  /* ROOMS PAGE — cards: reduce min-width */
+  .rooms-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .room-card-features {
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+  .room-card-footer {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* DINING & EVENTS — cards */
+  .showcase-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+  .dining-actions {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+  .dining-signature-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+
+  /* EVENTS — Plan card */
+  .plan-card {
+    flex-direction: column !important;
+    padding: 2.5rem 1.5rem !important;
+    gap: 2rem !important;
+  }
+  .plan-actions {
+    width: 100% !important;
+  }
+
+  /* CONTACT PAGE */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+  .contact-form-col {
+    padding: 2rem 1.25rem !important;
+  }
+
+}
+
+/* ---- SMALL PHONE (≤ 480px) ---- */
+@media (max-width: 480px) {
+
+  /* Global section padding reduction */
+  section { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+
+  /* HOME — narrative card: reduce padding */
+  .narrative-card { padding: 2rem 1.25rem !important; }
+
+  /* HOME — mosaic left: shorter */
+  .mosaic-left { height: 260px !important; }
+
+  /* HOME — CTA buttons: stack */
+  .cta-btn-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1rem !important;
+  }
+  .cta-btn { width: 100% !important; max-width: 320px !important; }
+
+  /* GALLERY — filter bar */
+  .filter-track {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  .filter-btn { width: 100% !important; }
+
+  /* General card padding reduction */
+  .card-content-pad { padding: 1.5rem !important; }
+}
+
+/* ==========================================================
+   VISUAL STORY GRID — Reset named gridArea on mobile
+   The inline gridArea styles break auto-flow on narrow screens
+   ========================================================== */
+@media (max-width: 768px) {
+  /* Force all gallery tiles to auto-flow in 1 column */
+  .visual-story-grid > div {
+    grid-area: auto !important;
+  }
+}
+
+@media (max-width: 992px) {
+  /* Force 2-col flow on tablet */
+  .visual-story-grid > div {
+    grid-area: auto !important;
+  }
+}
+
+/* ==========================================================
+   ROOM DETAIL — Sidebar booking card
+   On mobile, un-sticky the sidebar so it flows below content
+   ========================================================== */
+@media (max-width: 768px) {
+  .room-detail-layout > div:last-child > div {
+    position: relative !important;
+    top: auto !important;
+  }
+  .room-detail-specs {
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+}
+
+/* ==========================================================
+   BOOKING BAR — Extra small screen tweaks
+   ========================================================== */
+@media (max-width: 480px) {
+  .booking-bar {
+    border-radius: 0 !important;
+    margin: 0 -1rem !important;
+    width: calc(100% + 2rem) !important;
+  }
+}
+
+/* ==========================================================
+   PROMO / NOTICE BANNER — Prevent horizontal overflow
+   ========================================================== */
+@media (max-width: 768px) {
+  .notice-banner-content,
+  .promo-banner-content {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 0.5rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+}
+
+/* ==========================================================
+   INTRO SECTIONS — Reduce excessive padding on mobile
+   ========================================================== */
+@media (max-width: 768px) {
+  .intro-section-pad {
+    padding: 3rem 0 !important;
+  }
+  .list-section-pad {
+    padding: 2rem 0 5rem !important;
+  }
+}
+
+/* ==========================================================
+   BOOKING MODAL — Full width on mobile
+   ========================================================== */
+@media (max-width: 600px) {
+  div[style*="maxWidth: '900px'"],
+  div[style*="maxWidth: '800px'"],
+  div[style*="maxWidth:900"],
+  div[style*="maxWidth:800"] {
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* ==========================================================
+   BOOKING MODAL — Mobile responsive
+   ========================================================== */
+@media (max-width: 640px) {
+  /* Hide the decorative image sidebar — form takes full width */
+  .booking-modal-sidebar {
+    display: none !important;
+  }
+
+  /* Modal takes full screen on mobile */
+  div[style*="maxWidth: '900px'"] {
+    border-radius: 8px !important;
+    min-height: auto !important;
+  }
+
+  /* Overlay padding: less on very small phones */
+  div[style*="alignItems: 'flex-start'"][style*="overflowY: 'auto'"] {
+    padding: 0.5rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Booking type tab buttons: stack on tiny phones */
+  div[style*="gap: '1rem'"] > button[style*="flex: 1"] {
+    flex: unset !important;
+    width: 100% !important;
+  }
+}
