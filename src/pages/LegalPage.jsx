@@ -1,0 +1,118 @@
+import React from 'react';
+import { useHotel } from '../context/HotelContext';
+import { useLocation } from 'react-router-dom';
+
+const LegalPage = () => {
+  const { legalContent } = useHotel();
+  const location = useLocation();
+  
+  const type = location.pathname.includes('privacy') ? 'privacy' : 'terms';
+  const data = legalContent[type];
+
+  return (
+    <div style={S.page}>
+      <section style={S.hero}>
+        <div className="container">
+          <h1 style={S.title}>{data.title}</h1>
+          <div style={S.divider}></div>
+        </div>
+      </section>
+
+      <section style={S.contentSection}>
+        <div className="container">
+          <div style={S.card}>
+            <div style={S.contentText}>
+              {data.content.split('\n').map((para, i) => (
+                <p key={i} style={S.paragraph}>{para}</p>
+              ))}
+            </div>
+            
+            <div style={S.infoBox}>
+              <h4 style={S.infoTitle}>Need Clarification?</h4>
+              <p style={S.infoText}>If you have any questions about our {data.title.toLowerCase()}, please contact our management team.</p>
+              <a href="/contact" style={S.contactLink}>Contact Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const S = {
+  page: {
+    backgroundColor: '#0A0A0A',
+    color: '#FFF',
+    minHeight: '100vh',
+    paddingBottom: '5rem',
+  },
+  hero: {
+    padding: '12rem 0 6rem',
+    textAlign: 'center',
+    backgroundColor: '#111',
+    borderBottom: '1px solid rgba(255,255,255,0.05)',
+  },
+  title: {
+    fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+    fontFamily: 'var(--font-heading)',
+    marginBottom: '1.5rem',
+    fontWeight: '300',
+    letterSpacing: '1px',
+  },
+  divider: {
+    width: '80px',
+    height: '1px',
+    backgroundColor: 'var(--color-accent)',
+    margin: '0 auto',
+  },
+  contentSection: {
+    padding: '5rem 0',
+  },
+  card: {
+    backgroundColor: '#161616',
+    border: '1px solid rgba(255,255,255,0.05)',
+    borderRadius: '4px',
+    padding: '4rem',
+    maxWidth: '900px',
+    margin: '0 auto',
+  },
+  contentText: {
+    lineHeight: '1.8',
+    fontSize: '1.1rem',
+    color: 'rgba(255,255,255,0.8)',
+  },
+  paragraph: {
+    marginBottom: '1.5rem',
+  },
+  infoBox: {
+    marginTop: '4rem',
+    padding: '2.5rem',
+    backgroundColor: 'rgba(212,175,55,0.05)',
+    borderLeft: '4px solid var(--color-accent)',
+    borderRadius: '0 4px 4px 0',
+  },
+  infoTitle: {
+    fontSize: '1.2rem',
+    color: 'var(--color-accent)',
+    marginBottom: '1rem',
+    fontFamily: 'var(--font-heading)',
+  },
+  infoText: {
+    color: 'rgba(255,255,255,0.6)',
+    marginBottom: '1.5rem',
+    fontSize: '0.95rem',
+  },
+  contactLink: {
+    color: '#FFF',
+    textDecoration: 'none',
+    fontWeight: '600',
+    fontSize: '0.85rem',
+    textTransform: 'uppercase',
+    letterSpacing: '2px',
+    borderBottom: '1px solid var(--color-accent)',
+    paddingBottom: '4px',
+    transition: 'opacity 0.2s',
+  }
+};
+
+export default LegalPage;
