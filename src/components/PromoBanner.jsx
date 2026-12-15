@@ -1,0 +1,292 @@
+import React, { useState, useEffect } from 'react';
+import { useHotel } from '../context/HotelContext';
+import { Megaphone, X, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const PromoBanner = () => {
+  const { promoBanners } = useHotel();
+  const [activeTopBars, setActiveTopBars] = useState([]);
+  const [activeModal, setActiveModal] = useState(null);
+
+  useEffect(() => {
+    if (!promoBanners || !Array.isArray(promoBanners)) return;
+
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Filter active banners within the valid date range
+    const currentActive = promoBanners.filter(banner => {
+      return banner.active && today >= banner.startDate && today <= banner.endDate;
+    });
+
+    // Handle Top Bars
+    setActiveTopBars(currentActive.filter(b => b.type === 'top-bar'));
+
+    // Handle Modals (only show one at a time, the most recent one)
+    const activeModals = currentActive.filter(b => b.type === 'modal' || !b.type); // fallback to modal if no type
+    if (activeModals.length > 0) {
+      // Find the first modal that should be shown based on displayEachTime preference
+      const modalToShow = activeModals.reverse().find(modal => {
+        if (modal.displayEachTime === true) return true;
+        return !sessionStorage.getItem(`promo_seen_${modal.id}`);
+      });
+      if (modalToShow) {
+        setActiveModal(modalToShow);
+      }
+    }
+  }, [promoBanners]);
+
+  const closeTopBar = (id) => {
+    setActiveTopBars(prev => prev.filter(b => b.id !== id));
+  };
+
+  const closeModal = () => {
+    if (activeModal && !activeModal.displayEachTime) {
+      sessionStorage.setItem(`promo_seen_${activeModal.id}`, 'true');
+    }
+    setActiveModal(null);
+  };
+
+  return (
+    <>
+      {/* TOP BARS - STACKED */}
+      <div style={styles.topStack}>
+        {activeTopBars.map(banner => (
+          <div key={banner.id} style={styles.topBar}>
+            <div className="container" style={styles.container}>
+              <div style={styles.content}>
+                <div style={styles.iconBox}>
+                  <Megaphone size={16} />
+                </div>
+                <p style={styles.message}>
+                  <strong style={{ color: 'var(--color-accent)', marginRight: '1rem', textTransform: 'uppercase' }}>{banner.title}</strong>
+                  {banner.message}
+                </p>
+                {banner.link && (
+                  <Link to={banner.link} style={styles.link}>
+                    Learn More <ArrowRight size={14} />
+                  </Link>
+                )}
+              </div>
+              <button onClick={() => closeTopBar(banner.id)} style={styles.closeBtn}>
+                <X size={18} />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* MODAL - SINGLE (Most Recent Unseen) */}
+      {activeModal && (
+        <div style={styles.modalOverlay} onClick={closeModal}>
+          {activeModal.image ? (
+            <div style={S.graphicModal} onClick={e => e.stopPropagation()}>
+              <button onClick={closeModal} style={S.graphicCloseBtn}>
+                <X size={18} strokeWidth={3} />
+              </button>
+              
+              {activeModal.link ? (
+                <Link to={activeModal.link} onClick={closeModal} style={{ display: 'block', textDecoration: 'none' }}>
+                  <div style={S.graphicImgWrapper}>
+                    <img src={activeModal.image} alt={activeModal.title} style={S.graphicImg} />
+                  </div>
+                  
+                  <div style={S.graphicContent}>
+                    <h3 style={S.graphicTitle}>{activeModal.title}</h3>
+                    <p style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
+                  </div>
+                </Link>
+              ) : (
+                <>
+                  <div style={S.graphicImgWrapper}>
+                    <img src={activeModal.image} alt={activeModal.title} style={S.graphicImg} />
+                  </div>
+                  
+                  <div style={S.graphicContent}>
+                    <h3 style={S.graphicTitle}>{activeModal.title}</h3>
+                    <p style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <div style={styles.modal} onClick={e => e.stopPropagation()}>
+              <button onClick={closeModal} style={S.modalClose}>
+                <X size={24} />
+              </button>
+              <div style={S.modalBody}>
+                <div style={S.modalIcon}>
+                  <Megaphone size={40} />
+                </div>
+                <span style={S.modalTag}>Limited Time Offer</span>
+                <h2 style={S.modalTitle}>{activeModal.title}</h2>
+                <p style={S.modalDesc}>{activeModal.description || activeModal.message}</p>
+                {activeModal.link && (
+                  <Link 
+                    to={activeModal.link} 
+                    onClick={closeModal}
+                    className="btn btn-primary" 
+                    style={S.modalBtn}
+                  >
+                    Claim Offer Now
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+};
+
+const S = {
+  modalClose: { position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: 'var(--color-accent)', cursor: 'pointer', opacity: 0.6 },
+  modalIcon: { color: 'var(--color-accent)', marginBottom: '2rem', display: 'flex', justifyContent: 'center' },
+  modalTag: { color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '3px', fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '1rem' },
+  modalTitle: { fontSize: '2.2rem', fontFamily: 'var(--font-heading)', color: '#fff', marginBottom: '1.5rem', fontWeight: 300 },
+  modalDesc: { color: 'rgba(255,255,255,0.7)', lineHeight: '1.8', marginBottom: '2.5rem', fontSize: '1rem' },
+  modalBtn: { padding: '1.2rem 3rem', letterSpacing: '2px', display: 'inline-block' },
+  modalBody: { textAlign: 'center' },
+  
+  graphicModal: {
+    position: 'relative',
+    width: '90%',
+    maxWidth: '600px',
+    backgroundColor: 'var(--color-accent)', // Gold background for the bottom
+    boxShadow: '0 25px 50px rgba(0,0,0,0.6)',
+    borderRadius: '12px',
+    overflow: 'hidden'
+  },
+  graphicCloseBtn: {
+    position: 'absolute',
+    top: '15px',
+    right: '15px',
+    width: '32px',
+    height: '32px',
+    backgroundColor: '#000', // Black circular button
+    color: '#fff',
+    border: 'none',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 10,
+    borderRadius: '50%',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.3)'
+  },
+  graphicImgWrapper: {
+    width: '100%',
+    height: '320px',
+    display: 'block'
+  },
+  graphicImg: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    display: 'block'
+  },
+  graphicContent: {
+    padding: '1.5rem 2rem',
+    textAlign: 'left',
+    backgroundColor: 'var(--color-accent)'
+  },
+  graphicTitle: {
+    fontSize: '1.4rem',
+    fontFamily: 'var(--font-heading)',
+    color: '#fff', // White title on gold
+    marginBottom: '0.4rem',
+    fontWeight: 700,
+    textTransform: 'uppercase',
+    letterSpacing: '1px'
+  },
+  graphicDesc: {
+    color: '#1a1a1a', // Dark text on gold
+    lineHeight: '1.5',
+    margin: 0,
+    fontSize: '0.95rem',
+    fontWeight: 500
+  }
+};
+
+const styles = {
+  topStack: {
+    position: 'relative',
+    zIndex: 1000,
+  },
+  topBar: {
+    backgroundColor: '#121212',
+    borderBottom: '1px solid rgba(212, 175, 55, 0.2)',
+    padding: '0.8rem 0',
+    animation: 'slideDown 0.5s ease-out'
+  },
+  container: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  content: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '1.5rem',
+    flex: 1,
+    justifyContent: 'center'
+  },
+  iconBox: {
+    backgroundColor: 'var(--color-accent)',
+    color: '#000',
+    padding: '0.4rem',
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  message: {
+    fontSize: '0.9rem',
+    color: '#fff',
+    margin: 0,
+    fontWeight: 400
+  },
+  link: {
+    color: 'var(--color-accent)',
+    fontSize: '0.85rem',
+    fontWeight: 700,
+    textDecoration: 'none',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+    borderBottom: '1px solid var(--color-accent)',
+    marginLeft: '1rem',
+    transition: 'opacity 0.3s'
+  },
+  closeBtn: {
+    background: 'none',
+    border: 'none',
+    color: '#fff',
+    cursor: 'pointer',
+    opacity: 0.5,
+    padding: '0.5rem',
+    transition: 'opacity 0.3s'
+  },
+  modalOverlay: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgba(0,0,0,0.85)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 9999,
+    backdropFilter: 'blur(8px)'
+  },
+  modal: {
+    backgroundColor: '#1a1a1a',
+    border: '1px solid rgba(212, 175, 55, 0.3)',
+    borderRadius: '4px',
+    width: '90%',
+    maxWidth: '500px',
+    position: 'relative',
+    padding: '4rem 3rem',
+    boxShadow: '0 25px 50px rgba(0,0,0,0.5)'
+  }
+};
+
+export default PromoBanner;
