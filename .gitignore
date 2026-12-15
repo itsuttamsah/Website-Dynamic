@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives, backups, and private keys
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tgz
+*.zip
+*.rar
+*.7z
+*.bak
+*.backup
+*.sql.gz
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+npm-debug.log*
+
+# Backend
+server/hotel.db
+server/node_modules/
+server/dist/
+server/.env
+server/.env.*
+!server/.env.example
+server/uploads/
+
+# Unused starter images
+src/assets/hero.png
+src/assets/react.svg
+src/assets/vite.svg
