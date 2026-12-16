@@ -9,6 +9,7 @@ import bookingRoutes from './routes/bookingRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import contentCollectionRoutes from './routes/contentCollectionRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import auth from './middleware/auth.js';
 import {
@@ -133,6 +134,7 @@ app.use('/api/bookings', bookingRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/content', contentCollectionRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/uploads', express.static(uploadsPath));
 app.use('/hotel/uploads', express.static(uploadsPath));

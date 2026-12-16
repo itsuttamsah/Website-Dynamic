@@ -6,6 +6,47 @@ import pool from '../src/config/database.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const migrationsDirectory = path.join(currentDirectory, 'migrations');
+const legacyCollectionTables = {
+  rooms: 'hotel_rooms',
+  dining: 'restaurant_venues',
+  events: 'event_venues',
+};
+
+async function migrateLegacyCollections(connection) {
+  for (const [contentKey, table] of Object.entries(legacyCollectionTables)) {
+    const [rows] = await connection.execute(
+      'SELECT content_value FROM site_content WHERE content_key = ? LIMIT 1',
+      [contentKey],
+    );
+    if (rows.length === 0) continue;
+
+    const legacyValue = typeof rows[0].content_value === 'string'
+      ? JSON.parse(rows[0].content_value)
+      : rows[0].content_value;
+    if (!legacyValue || typeof legacyValue !== 'object' || Array.isArray(legacyValue)) {
+      throw new Error(`Cannot migrate invalid legacy content for "${contentKey}".`);
+    }
+
+    for (const [slug, record] of Object.entries(legacyValue)) {
+      if (!slug || slug.length > 255 || !record || typeof record !== 'object' || Array.isArray(record)) {
+        throw new Error(`Cannot migrate invalid "${contentKey}" record "${slug}".`);
+      }
+
+      await connection.execute(
+        `INSERT INTO ${table} (slug, record_data)
+         VALUES (?, ?)
+         ON DUPLICATE KEY UPDATE slug = VALUES(slug)`,
+        [slug, JSON.stringify(record)],
+      );
+    }
+
+    await connection.execute(
+      'DELETE FROM site_content WHERE content_key = ?',
+      [contentKey],
+    );
+    console.log(`Migrated legacy ${contentKey} content to ${table}.`);
+  }
+}
 
 async function runMigrations() {
   const connection = await pool.getConnection();
@@ -32,6 +73,10 @@ async function runMigrations() {
 
       for (const statement of statements) {
         await connection.query(statement);
+      }
+
+      if (file === '003_separate_catalog_tables.sql') {
+        await migrateLegacyCollections(connection);
       }
 
       await connection.execute(

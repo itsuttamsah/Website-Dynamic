@@ -2,9 +2,6 @@ import '../src/config/loadEnv.js';
 import pool from '../src/config/database.js';
 
 const initialContent = {
-  rooms: {},
-  dining: {},
-  events: {},
   gallery: [],
   slider: [],
   videos: [],
