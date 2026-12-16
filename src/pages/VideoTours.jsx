@@ -13,7 +13,7 @@ const styles = {
   heroDesc: { maxWidth: '750px', margin: '0 auto', color: 'rgba(255,255,255,0.6)', fontSize: '1.1rem', lineHeight: '1.8', fontWeight: '300' },
   
   featuredSection: { marginTop: '-10vh', position: 'relative', zIndex: 10, padding: '0 2rem' },
-  featuredCard: { 
+  featuredCard: {
     width: '100%', height: '550px', backgroundSize: 'cover', backgroundPosition: 'center', 
     borderRadius: '20px', cursor: 'pointer', overflow: 'hidden', position: 'relative',
     boxShadow: '0 40px 80px rgba(0,0,0,0.6)', border: '1px solid rgba(255,255,255,0.1)'
@@ -33,7 +33,7 @@ const styles = {
   featuredMeta: { display: 'flex', gap: '2rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' },
   
   gridSection: { padding: '8rem 2rem 0' },
-  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '3rem' },
+  grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 350px), 1fr))', gap: '3rem' },
   tourCard: { cursor: 'pointer' },
   tourThumb: { 
     width: '100%', height: '240px', backgroundSize: 'cover', backgroundPosition: 'center', 
@@ -84,6 +84,28 @@ const css = `
   .tour-card-hover:hover .playBtnSmall { transform: scale(1); background-color: var(--color-accent); border-color: var(--color-accent); }
   .tour-card-hover:hover .tourTitle { color: var(--color-accent); }
   .close-btn-hover:hover { opacity: 1 !important; transform: rotate(90deg); }
+
+  @media (max-width: 480px) {
+    .video-tours-featured-card { height: 420px !important; }
+    .video-tours-featured-content {
+      left: 1.25rem !important;
+      right: 1.25rem !important;
+      bottom: 1.5rem !important;
+    }
+    .video-tours-featured-title {
+      font-size: clamp(1.5rem, 8vw, 2rem) !important;
+      overflow-wrap: anywhere;
+    }
+    .video-tours-featured-meta {
+      flex-wrap: wrap;
+      gap: 0.75rem !important;
+    }
+    .video-tours-featured-play {
+      width: 72px !important;
+      height: 72px !important;
+      margin-bottom: 2rem !important;
+    }
+  }
   
   @keyframes scrollDown {
     0% { transform: translateY(-20px); opacity: 0; }
@@ -159,16 +181,16 @@ const VideoTours = () => {
           <div 
             style={{...styles.featuredCard, backgroundImage: `url(${videos[0].thumbnail})`}}
             onClick={() => setSelectedVideo(videos[0])}
-            className="animate-fade-in featured-hover"
+            className="animate-fade-in featured-hover video-tours-featured-card"
           >
             <div style={styles.featuredOverlay}>
-              <div style={styles.playBtnLarge}>
+              <div className="video-tours-featured-play" style={styles.playBtnLarge}>
                 <Play size={48} fill="white" />
               </div>
-              <div style={styles.featuredContent}>
+              <div className="video-tours-featured-content" style={styles.featuredContent}>
                 <span style={styles.featuredTag}>Featured Tour</span>
-                <h2 style={styles.featuredTitle}>{videos[0].title}</h2>
-                <div style={styles.featuredMeta}>
+                <h2 className="video-tours-featured-title" style={styles.featuredTitle}>{videos[0].title}</h2>
+                <div className="video-tours-featured-meta" style={styles.featuredMeta}>
                   <span><Clock size={16} /> {videos[0].duration}</span>
                   <span><Tag size={16} /> {videos[0].category}</span>
                 </div>

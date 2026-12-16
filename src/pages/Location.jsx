@@ -92,13 +92,14 @@ const styles = {
     marginBottom: '1rem',
   },
   title: {
-    fontSize: '3.5rem',
+    fontSize: 'clamp(2rem, 8vw, 3.5rem)',
     fontFamily: 'var(--font-heading)',
   },
   contentGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
-    gap: '6rem',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))',
+    gap: 'clamp(2rem, 6vw, 6rem)',
+    minWidth: 0,
     alignItems: 'center',
   },
   infoCol: {
@@ -117,7 +118,7 @@ const styles = {
   },
   landmarkGrid: {
     display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
     gap: '2rem',
     marginTop: '1rem',
   },
@@ -137,7 +138,7 @@ const styles = {
   },
   mapCol: {
     width: '100%',
-    height: '500px',
+    height: 'clamp(300px, 42vw, 500px)',
   },
   mapPlaceholder: {
     width: '100%',

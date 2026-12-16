@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useHotel } from '../context/HotelContext';
+import AdminTableImage from './AdminTableImage';
 import { Plus, Edit, Trash2, Utensils, ExternalLink, Upload, CheckCircle } from 'lucide-react';
 import { hotelImageToBlob, uploadImageToServer } from '../utils/imageUtils';
 
@@ -163,9 +164,7 @@ const ManageDining = () => {
             {diningList.map((item) => (
               <tr key={item.slug}>
                 <td>
-                  {item.image
-                    ? <img src={item.image} alt={item.title} className="cell-thumb" />
-                    : <span className="cell-muted">No image</span>}
+                  <AdminTableImage src={item.image} alt={item.title} />
                 </td>
                 <td>
                   <div style={{ fontWeight: 600, color: '#2c1f05' }}>{item.title}</div>

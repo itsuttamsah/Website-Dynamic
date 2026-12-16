@@ -55,7 +55,7 @@ const Dashboard = () => {
     <div className="admin-dashboard-container" style={styles.container}>
       {/* SECURITY WARNING */}
       {isDefaultPassword && (
-        <div style={styles.securityWarning}>
+        <div className="admin-dashboard__security-warning" style={styles.securityWarning}>
           <Bell size={20} />
           <span><strong>Security Alert:</strong> You are currently using a default administrator password. Please <button onClick={() => navigate('/admin/system/security')} style={styles.warningLink}>change it immediately</button> to secure your property data.</span>
         </div>
@@ -63,10 +63,10 @@ const Dashboard = () => {
 
       {/* 1. WELCOME HEADER */}
 
-      <div style={styles.welcomeSection}>
+      <div className="admin-dashboard__welcome" style={styles.welcomeSection}>
         <div style={styles.welcomeText}>
-          <h1 style={styles.title}>Greetings, {(adminUser?.name || 'Admin').split(' ')[0]}</h1>
-          <p style={styles.subtitle}>
+          <h1 className="admin-dashboard__title" style={styles.title}>Greetings, {(adminUser?.name || 'Admin').split(' ')[0]}</h1>
+          <p className="admin-dashboard__subtitle" style={styles.subtitle}>
             Executive Overview for <strong style={{color: '#bc9c22'}}>{companyDetails?.displayName || 'Hotel'}</strong>
           </p>
         </div>
@@ -79,9 +79,9 @@ const Dashboard = () => {
       </div>
 
       {/* 2. STATS OVERVIEW */}
-      <div style={styles.statsGrid}>
+      <div className="admin-dashboard__stats" style={styles.statsGrid}>
         {stats.map((stat, i) => (
-          <div key={i} className="glass" style={styles.statCard}>
+          <div key={i} className="glass admin-dashboard__stat-card" style={styles.statCard}>
             <div style={styles.statHeader}>
               <div style={{ ...styles.iconBox, backgroundColor: `${stat.color}15`, color: stat.color }}>
                 <stat.icon size={22} />
@@ -91,8 +91,8 @@ const Dashboard = () => {
               </div>
             </div>
             <div style={styles.statInfo}>
-              <span style={styles.statValue}>{stat.value}</span>
-              <span style={styles.statName}>{stat.name}</span>
+              <span className="admin-dashboard__stat-value" style={styles.statValue}>{stat.value}</span>
+              <span className="admin-dashboard__stat-name" style={styles.statName}>{stat.name}</span>
             </div>
             <div style={{ ...styles.statLine, backgroundColor: stat.color }}></div>
           </div>
@@ -100,12 +100,12 @@ const Dashboard = () => {
       </div>
 
       {/* 3. MAIN CONTENT GRID */}
-      <div style={styles.mainGrid}>
+      <div className="admin-dashboard__main-grid" style={styles.mainGrid}>
         {/* REVENUE PERFORMANCE (Custom CSS/SVG Chart) */}
         <div style={styles.chartCol}>
-          <div className="glass" style={styles.chartCard}>
+          <div className="glass admin-dashboard__panel" style={styles.chartCard}>
             <div style={styles.cardHead}>
-              <h2 style={styles.cardTitle}>Revenue Performance</h2>
+              <h2 className="admin-dashboard__panel-title" style={styles.cardTitle}>Revenue Performance</h2>
               <div style={styles.chartLegend}>
                 <div style={styles.legendItem}><span style={{...styles.dot, backgroundColor: '#bc9c22'}}></span> Monthly Target</div>
               </div>
@@ -143,10 +143,10 @@ const Dashboard = () => {
 
           <div style={{ marginTop: '2rem' }}>
             <div style={styles.sectionHeader} className="no-print">
-              <h2 style={styles.sectionTitle}>Recent Operations</h2>
+              <h2 className="admin-dashboard__section-title" style={styles.sectionTitle}>Recent Operations</h2>
               <button onClick={() => navigate('/admin/bookings')} style={styles.viewMoreBtn}>Manage All</button>
             </div>
-            <div className="glass" style={styles.tableCard}>
+            <div className="glass admin-dashboard__table-panel" style={styles.tableCard}>
               <table style={styles.table}>
                 <thead>
                   <tr style={styles.tableHeader}>
@@ -199,12 +199,12 @@ const Dashboard = () => {
         {/* SIDEBAR: QUICK ACTIONS & SYSTEM HEALTH */}
         <div style={styles.sideCol}>
           <div style={{ marginBottom: '2rem' }}>
-            <h2 style={styles.sectionTitle}>Smart Actions</h2>
+            <h2 className="admin-dashboard__section-title" style={styles.sectionTitle}>Smart Actions</h2>
             <div style={styles.actionList}>
               {quickActions.map((action, i) => (
                 <button 
                   key={i} 
-                  className="glass"
+                  className="glass admin-dashboard__action"
                   onClick={() => navigate(action.path)}
                   style={styles.actionItem}
                 >
@@ -215,8 +215,8 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <h2 style={styles.sectionTitle}>System Health</h2>
-          <div className="glass" style={styles.healthCard}>
+          <h2 className="admin-dashboard__section-title" style={styles.sectionTitle}>System Health</h2>
+          <div className="glass admin-dashboard__panel admin-dashboard__health" style={styles.healthCard}>
             <div style={styles.healthItem}>
               <div style={styles.healthInfo}>
                 <span style={styles.healthLabel}>Server Availability</span>

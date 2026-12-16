@@ -140,19 +140,23 @@ const styles = {
     marginBottom: '1rem',
   },
   title: {
-    fontSize: '3.5rem',
+    fontSize: 'clamp(2rem, 8vw, 3.5rem)',
     fontFamily: 'var(--font-heading)',
   },
   formSection: {
     display: 'grid',
-    gridTemplateColumns: '1fr',
+    gridTemplateColumns: 'minmax(0, 1fr)',
     gap: '0',
     alignItems: 'start',
-    marginTop: '4rem'
+    marginTop: '4rem',
+    minWidth: 0,
   },
   formContainer: {
     width: '100%',
-    padding: '4rem 3.5rem',
+    maxWidth: '800px',
+    minWidth: 0,
+    margin: '0 auto',
+    padding: 'clamp(1.5rem, 6vw, 4rem) clamp(1rem, 5vw, 3.5rem)',
     border: '1px solid rgba(212, 175, 55, 0.2)',
     display: 'flex',
     flexDirection: 'column',
@@ -173,7 +177,7 @@ const styles = {
     marginBottom: '1.5rem',
   },
   formTitle: {
-    fontSize: '2.2rem',
+    fontSize: 'clamp(1.5rem, 6vw, 2.2rem)',
     fontFamily: 'var(--font-heading)',
     marginBottom: '1rem',
   },

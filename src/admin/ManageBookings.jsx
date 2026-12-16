@@ -40,7 +40,7 @@ const ManageBookings = () => {
       <h1 style={S.title}>Bookings & Reservations</h1>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', borderBottom: '1px solid rgba(188,156,34,0.3)' }}>
+      <div className="admin-bookings__tabs" style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', borderBottom: '1px solid rgba(188,156,34,0.3)' }}>
         {[
           { id: 'room', label: 'Room Stays' },
           { id: 'dining', label: 'Table Reservations' },
@@ -64,7 +64,7 @@ const ManageBookings = () => {
       </div>
 
       {/* Stats */}
-      <div style={S.statsRow}>
+      <div className="admin-bookings__stats" style={S.statsRow}>
         {[
           { label: 'Total', value: counts.total, color: '#D4AF37' },
           { label: 'Confirmed', value: counts.confirmed, color: '#10B981' },
@@ -89,10 +89,10 @@ const ManageBookings = () => {
       `}</style>
 
       {/* Toolbar */}
-      <div style={S.toolbar}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+      <div className="admin-bookings__toolbar" style={S.toolbar}>
+        <div className="admin-bookings__filters" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           {/* Status Filter Control */}
-          <div style={S.erpBox}>
+          <div className="admin-bookings__filter" style={S.erpBox}>
             <div style={S.erpLabel}>Status</div>
             <div style={S.selectWrapper}>
               <select 
@@ -109,7 +109,7 @@ const ManageBookings = () => {
           </div>
           
           {/* Search Control */}
-          <div style={{ ...S.erpBox, width: '280px' }}>
+          <div className="admin-bookings__search" style={{ ...S.erpBox, width: '280px' }}>
             <input 
               className="erp-input-clean"
               placeholder="Search guest, ID or room..." 

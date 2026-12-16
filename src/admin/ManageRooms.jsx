@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useHotel } from '../context/HotelContext';
+import AdminTableImage from './AdminTableImage';
 import {
   Edit2, Trash2, Plus, Eye, X, CheckCircle,
   DollarSign, Users, Maximize, Image as ImageIcon, Upload
@@ -150,7 +151,7 @@ const ManageRooms = () => {
         </div>
       )}
 
-      <div style={styles.header}>
+      <div className="admin-page-header" style={styles.header}>
         <h1 style={styles.title}>Manage Accommodations</h1>
         <button onClick={handleAdd} className="btn btn-primary" style={styles.addBtn}>
           Add New Room
@@ -169,7 +170,7 @@ const ManageRooms = () => {
         </div>
 
         <div style={styles.heroCardBody}>
-          <div style={styles.heroGrid}>
+          <div className="admin-rooms__hero-grid" style={styles.heroGrid}>
             {/* Left Column: Text Inputs */}
             <div style={styles.heroTextCol}>
               <div style={styles.inputGroup}>
@@ -246,9 +247,7 @@ const ManageRooms = () => {
             {roomList.map((room) => (
               <tr key={room.slug}>
                 <td style={{ width: '120px' }}>
-                  {room.image
-                    ? <img src={room.image} alt={room.title} className="cell-thumb" />
-                    : <span className="cell-muted">No image</span>}
+                  <AdminTableImage src={room.image} alt={room.title} />
                 </td>
                 <td>
                   <div style={{ fontWeight: 700, color: '#584910', fontSize: '1rem' }}>{room.title}</div>

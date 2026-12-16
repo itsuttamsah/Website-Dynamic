@@ -12,7 +12,8 @@ import './admin.css';
 const AdminLayout = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [isMinimized, setIsMinimized] = useState(window.innerWidth < 1024);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+  const [isMinimized, setIsMinimized] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isUserPanelOpen, setIsUserPanelOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
@@ -31,9 +32,10 @@ const AdminLayout = ({ children }) => {
   // Handle dynamic resize
   React.useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 1024) {
-        setIsMinimized(true);
-      }
+      const mobile = window.innerWidth < 1024;
+      setIsMobile(mobile);
+      setIsMobileOpen(false);
+      setIsMinimized(false);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -144,23 +146,24 @@ const AdminLayout = ({ children }) => {
       {/* Mobile Overlay */}
       {isMobileOpen && (
         <div
+          className="admin-mobile-overlay"
           onClick={() => setIsMobileOpen(false)}
           style={{
             position: 'fixed',
             inset: 0,
             backgroundColor: 'rgba(0,0,0,0.5)',
             zIndex: 1999,
-            display: window.innerWidth < 1024 ? 'block' : 'none'
+            display: isMobile ? 'block' : 'none'
           }}
         />
       )}
 
       {/* Sidebar */}
-      <aside style={{
+      <aside className="admin-sidebar" style={{
         ...styles.sidebar,
         width: sidebarWidth,
-        transform: window.innerWidth < 1024 ? (isMobileOpen ? 'translateX(0)' : 'translateX(-100%)') : 'translateX(0)',
-        visibility: window.innerWidth < 1024 ? (isMobileOpen ? 'visible' : 'hidden') : 'visible'
+        transform: isMobile ? (isMobileOpen ? 'translateX(0)' : 'translateX(-100%)') : 'translateX(0)',
+        visibility: isMobile ? (isMobileOpen ? 'visible' : 'hidden') : 'visible'
       }}>
         <div style={styles.sidebarHeader}>
           {headerSettings?.logoImage ? (
@@ -184,6 +187,7 @@ const AdminLayout = ({ children }) => {
               <input
                 type="text"
                 placeholder="Search"
+                className="admin-sidebar-search"
                 style={styles.searchInput}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -199,6 +203,7 @@ const AdminLayout = ({ children }) => {
                   <Link
                     key={index}
                     to={group.path}
+                    className={`admin-nav-item${isActive ? ' is-active' : ''}`}
                     style={{
                       ...styles.navItem,
                       backgroundColor: 'transparent',
@@ -221,6 +226,7 @@ const AdminLayout = ({ children }) => {
                 <div key={index} style={styles.groupWrapper}>
                   <button
                     onClick={() => toggleGroup(group.name)}
+                    className={`admin-nav-item admin-nav-group${hasActiveChild ? ' is-active' : ''}`}
                     style={{
                       ...styles.navItem,
                       width: '100%',
@@ -254,6 +260,7 @@ const AdminLayout = ({ children }) => {
                           <Link
                             key={subIndex}
                             to={item.path}
+                            className={`admin-subnav-item${isActive ? ' is-active' : ''}`}
                             style={{
                               ...styles.subNavItem,
                               backgroundColor: isActive ? 'rgba(188,156,34,0.08)' : 'transparent',
@@ -280,16 +287,16 @@ const AdminLayout = ({ children }) => {
       </aside>
 
       {/* Main Container - The master wrapper for content and top bar */}
-      <div style={{
+      <div className="admin-shell-main" style={{
         ...styles.mainWrapper,
-        marginLeft: window.innerWidth < 1024 ? 0 : sidebarWidth,
-        width: window.innerWidth < 1024 ? '100%' : `calc(100% - ${sidebarWidth})`,
+        marginLeft: isMobile ? 0 : sidebarWidth,
+        width: isMobile ? '100%' : `calc(100% - ${sidebarWidth})`,
       }}>
-        <header style={styles.topBar}>
-          <div style={styles.topBarLeft}>
+        <header className="admin-topbar" style={styles.topBar}>
+          <div className="admin-topbar-left" style={styles.topBarLeft}>
             <button
               onClick={() => {
-                if (window.innerWidth < 1024) {
+                if (isMobile) {
                   setIsMobileOpen(!isMobileOpen);
                 } else {
                   setIsMinimized(!isMinimized);
@@ -302,7 +309,7 @@ const AdminLayout = ({ children }) => {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div style={{ height: '24px', width: '1px', backgroundColor: 'rgba(244,235,208,0.2)', margin: '0 0.5rem' }}></div>
-              <span style={{
+              <span className="admin-property-name" style={{
                 color: '#bc9c22',
                 fontWeight: '800',
                 fontSize: '1rem',
@@ -315,7 +322,7 @@ const AdminLayout = ({ children }) => {
             </div>
           </div>
 
-          <div style={styles.topBarRight}>
+          <div className="admin-topbar-right" style={styles.topBarRight}>
             {/* Cloud Sync Button */}
             <div style={{ position: 'relative' }}>
               <button 
@@ -400,6 +407,7 @@ const AdminLayout = ({ children }) => {
             </div>
 
             <div
+              className="admin-user-trigger"
               style={{ ...styles.userProfile, cursor: 'pointer' }}
               onClick={() => setIsUserPanelOpen(true)}
               title="User Options"
@@ -427,7 +435,7 @@ const AdminLayout = ({ children }) => {
                 zIndex: 3000,
               }}
             />
-            <div style={{
+            <div className="admin-user-drawer" style={{
               position: 'fixed',
               top: 0,
               right: 0,
@@ -622,8 +630,8 @@ const AdminLayout = ({ children }) => {
         )}
 
         {/* This area now scrolls independently */}
-        <main style={styles.scrollableContent}>
-          <div style={styles.contentPadding}>
+        <main className="admin-scroll-area" style={styles.scrollableContent}>
+          <div className="admin-content" style={styles.contentPadding}>
             {children}
           </div>
         </main>

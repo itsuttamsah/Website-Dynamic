@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useHotel } from '../context/HotelContext';
+import AdminTableImage from './AdminTableImage';
 import { Plus, Edit2, Trash2, Users, MapPin, Eye, Upload, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { hotelImageToBlob, uploadImageToServer } from '../utils/imageUtils';
@@ -174,9 +175,7 @@ const ManageEvents = () => {
             {eventList.map((event) => (
               <tr key={event.slug}>
                 <td>
-                  {event.image
-                    ? <img src={event.image} alt={event.title} className="cell-thumb" />
-                    : <span className="cell-muted">No image</span>}
+                  <AdminTableImage src={event.image} alt={event.title} />
                 </td>
                 <td>
                   <div style={{ fontWeight: 600, color: '#2c1f05' }}>{event.title}</div>
