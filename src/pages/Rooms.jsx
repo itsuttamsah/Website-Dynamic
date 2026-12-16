@@ -79,7 +79,7 @@ const Rooms = () => {
 };
 
 const styles = {
-  page: { backgroundColor: 'var(--color-background)', color: '#FFF' },
+  page: { backgroundColor: 'var(--color-background)', color: 'var(--color-text)' },
   hero: {
     height: '80vh',
     backgroundSize: 'cover',
@@ -101,7 +101,7 @@ const styles = {
   heroSeparator: { width: '80px', height: '2px', backgroundColor: 'var(--color-accent)', margin: '0 auto 2rem' },
   heroText: { fontSize: '1.1rem', color: 'rgba(255,255,255,0.7)', lineHeight: '1.8' },
 
-  introSection: { padding: '6rem 0', backgroundColor: '#050505' },
+  introSection: { padding: '6rem 0', backgroundColor: 'var(--color-surface)' },
   introFlex: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
   sectionTitle: { fontSize: '2.5rem', fontFamily: 'var(--font-heading)', marginBottom: '1rem' },
   sectionDesc: { fontSize: '1rem', color: 'var(--color-text-muted)', maxWidth: '500px' },
@@ -112,7 +112,7 @@ const styles = {
 
   listSection: { padding: '4rem 0 10rem' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '4rem' },
-  roomCard: { borderRadius: '0', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', transition: 'all 0.4s ease', backgroundColor: '#000' },
+  roomCard: { borderRadius: '0', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', transition: 'all 0.4s ease', backgroundColor: 'var(--color-surface-raised)' },
   roomImage: { height: '350px', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' },
   priceTag: { position: 'absolute', bottom: '1.5rem', right: '0', backgroundColor: 'var(--color-accent)', color: '#121212', padding: '1.2rem 1.8rem', textAlign: 'center', display: 'flex', flexDirection: 'column', boxShadow: '0 10px 30px rgba(0,0,0,0.4)', borderRight: 'none' },
   priceLabel: { fontSize: '0.65rem', textTransform: 'uppercase', color: '#121212', fontWeight: 700, opacity: 0.8, letterSpacing: '1px' },

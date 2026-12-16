@@ -167,7 +167,7 @@ const Home = () => {
   const { visibility = {} } = homeSections;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-background)', color: '#fff' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-background)', color: 'var(--color-text)' }}>
       <Hero />
 
       {/* 1. ABOUT SECTION */}
@@ -213,7 +213,7 @@ const Home = () => {
 
       {/* 3. WHY CHOOSE US */}
       {visibility.features && (
-        <section style={{ ...styles.section, backgroundColor: '#000', position: 'relative', overflow: 'hidden' }}>
+        <section style={{ ...styles.section, backgroundColor: 'var(--color-background)', position: 'relative', overflow: 'hidden' }}>
           <div style={styles.sectionAura}></div>
           <div className="container mosaic-grid" style={styles.mosaicGrid}>
             <div className="reveal mosaic-left" style={styles.mosaicLeft}>
@@ -248,7 +248,7 @@ const Home = () => {
 
       {/* 4. FEATURED ROOMS */}
       {visibility.rooms && (
-        <section style={{ ...styles.section, backgroundColor: '#050505' }}>
+        <section style={{ ...styles.section, backgroundColor: 'var(--color-surface)' }}>
           <div className="container">
             <div className="reveal rooms-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '4rem' }}>
               <div style={{ textAlign: 'left' }}>
@@ -290,7 +290,7 @@ const Home = () => {
 
       {/* 5. VISUAL STORY (GALLERY) */}
       {visibility.gallery && (
-        <section style={{ ...styles.section, backgroundColor: '#000', paddingTop: '4rem', paddingBottom: '0' }}>
+        <section style={{ ...styles.section, backgroundColor: 'var(--color-background)', paddingTop: '4rem', paddingBottom: '0' }}>
           <div className="container">
             <div className="reveal gallery-header-frame" style={styles.galleryHeaderFrame}>
               <div style={styles.galleryHeaderLeft}>
@@ -337,7 +337,7 @@ const Home = () => {
 
       {/* 6. GUEST JOURNALS */}
       {visibility.reviews && reviews.length > 0 && (
-        <section style={{ ...styles.section, backgroundColor: '#000', position: 'relative', paddingBottom: '2rem' }}>
+        <section style={{ ...styles.section, backgroundColor: 'var(--color-background)', position: 'relative', paddingBottom: '2rem' }}>
           <div className="container">
             <div className="reveal" style={styles.journalContainer}>
               <div style={styles.journalHeader}>
@@ -383,7 +383,7 @@ const Home = () => {
 
       {/* 7. DINING SECTION */}
       {visibility.dining && (
-        <section style={{ ...styles.section, backgroundColor: '#050505', paddingTop: '2rem' }}>
+        <section style={{ ...styles.section, backgroundColor: 'var(--color-surface)', paddingTop: '2rem' }}>
           {(() => {
             const venueSlug = homeSections.featuredDiningSlug;
             const venue = (venueSlug && dining?.[venueSlug]) || Object.values(dining || {})[0];
@@ -415,7 +415,7 @@ const Home = () => {
               <h2 style={styles.ctaTitle} dangerouslySetInnerHTML={{ __html: homeSections.cta.title }}></h2>
               <div className="cta-btn-row" style={styles.ctaButtonRow}>
                 <Link to={homeSections.cta.primaryBtnLink} className="btn btn-primary cta-btn" style={styles.ctaBtn}>{homeSections.cta.primaryBtnText}</Link>
-                <Link to={homeSections.cta.secondaryBtnLink} className="btn btn-outline cta-btn" style={{ ...styles.ctaBtn, color: '#fff', borderColor: '#fff' }}>{homeSections.cta.secondaryBtnText}</Link>
+                <Link to={homeSections.cta.secondaryBtnLink} className="btn btn-outline cta-btn" style={{ ...styles.ctaBtn, color: 'var(--color-text)', borderColor: 'var(--color-text)' }}>{homeSections.cta.secondaryBtnText}</Link>
               </div>
             </div>
           </div>
@@ -431,18 +431,18 @@ const styles = {
   overlay: { position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(10,10,10,0.8))', zIndex: 1 },
   heroContent: { textAlign: 'center', zIndex: 10 },
   subtitle: { color: 'var(--color-accent)', letterSpacing: '0.4em', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1.5rem' },
-  title: { fontSize: 'clamp(2.5rem, 6vw, 5.5rem)', color: '#fff', fontWeight: 300, fontFamily: 'var(--font-heading)' },
+  title: { fontSize: 'clamp(2.5rem, 6vw, 5.5rem)', color: 'var(--color-text)', fontWeight: 300, fontFamily: 'var(--font-heading)' },
   bookingBar: { display: 'flex', alignItems: 'center', padding: '0.5rem', width: '100%', maxWidth: '800px', margin: '0 auto', backgroundColor: 'rgba(0,0,0,0.8)', border: '1px solid rgba(255,255,255,0.1)' },
   bookingItem: { flex: 1, padding: '1rem', display: 'flex', alignItems: 'center', gap: '1rem', textAlign: 'left' },
   bookingLabel: { fontSize: '0.65rem', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 },
-  bookingValue: { color: '#fff', fontSize: '0.85rem', fontWeight: 500 },
+  bookingValue: { color: 'var(--color-text)', fontSize: '0.85rem', fontWeight: 500 },
   bookingDivider: { width: '1px', height: '30px', backgroundColor: 'rgba(255,255,255,0.1)' },
   checkBtn: { padding: '1rem 2rem', borderRadius: '0' },
   dots: { position: 'absolute', bottom: '40px', display: 'flex', gap: '12px' },
   dot: { height: '8px', cursor: 'pointer', transition: 'all 0.5s' },
   section: { padding: '5rem 0' },
   introBadge: { color: 'var(--color-accent)', letterSpacing: '4px', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase' },
-  sectionTitle: { fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', fontFamily: 'var(--font-heading)', fontWeight: 300, marginTop: '1rem' },
+  sectionTitle: { fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--color-text)', fontFamily: 'var(--font-heading)', fontWeight: 300, marginTop: '1rem' },
   divider: { width: '80px', height: '1px', backgroundColor: 'var(--color-accent)' },
   sectionDesc: { color: 'var(--color-text-muted)', lineHeight: '1.8', fontSize: '1.1rem' },
   aboutGrid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center' },
@@ -451,58 +451,58 @@ const styles = {
   aboutImage: { height: '500px', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', zIndex: 2 },
   imageFrame: { position: 'absolute', inset: '20px -20px -20px 20px', border: '2px solid var(--color-accent)', zIndex: 1, opacity: 0.5 },
   imageGlow: { position: 'absolute', top: '-20px', right: '-20px', width: '100px', height: '100px', backgroundColor: 'var(--color-accent)', filter: 'blur(80px)', opacity: 0.1 },
-  statsSection: { padding: '4rem 0', backgroundColor: '#000', borderTop: '1px solid rgba(255,255,255,0.05)' },
+  statsSection: { padding: '4rem 0', backgroundColor: 'var(--color-background)', borderTop: '1px solid rgba(255,255,255,0.05)' },
   statsGrid: { display: 'flex', justifyContent: 'space-around', alignItems: 'center', flexWrap: 'wrap', gap: '2rem' },
   statItem: { textAlign: 'center', flex: '1 1 200px' },
   statNumber: { fontSize: '3rem', fontFamily: 'var(--font-heading)', color: 'var(--color-accent)', marginBottom: '0.5rem' },
   statLabel: { fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '2px', color: 'var(--color-text-muted)' },
   statDivider: { width: '1px', height: '60px', backgroundColor: 'rgba(255,255,255,0.1)' },
   mosaicGrid: { display: 'flex', gap: '4rem', alignItems: 'center', position: 'relative', zIndex: 2, minHeight: '650px', flexWrap: 'wrap' },
-  sectionAura: { position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '80vw', height: '80vw', background: 'radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%)', zIndex: 1, pointerEvents: 'none' },
+  sectionAura: { position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '80vw', height: '80vw', background: 'radial-gradient(circle, rgba(200, 165, 107, 0.05) 0%, transparent 70%)', zIndex: 1, pointerEvents: 'none' },
   mosaicLeft: { position: 'relative', flex: '1.2', minWidth: '350px', height: '600px' },
   tiledGallery: { position: 'relative', width: '100%', height: '100%' },
-  tile: { position: 'absolute', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '2px', border: '1px solid rgba(255,255,255,0.1)', transition: 'transform 0.6s ease', backgroundColor: '#111' },
+  tile: { position: 'absolute', backgroundSize: 'cover', backgroundPosition: 'center', borderRadius: '2px', border: '1px solid rgba(255,255,255,0.1)', transition: 'transform 0.6s ease', backgroundColor: 'var(--color-surface-raised)' },
   tile1: { top: '0', left: '0', width: '60%', height: '55%', zIndex: 3 },
   tile2: { top: '10%', right: '0', width: '50%', height: '45%', zIndex: 2 },
   tile3: { bottom: '5%', left: '5%', width: '50%', height: '45%', zIndex: 4 },
   tile4: { bottom: '0', right: '5%', width: '60%', height: '55%', zIndex: 1 },
   tileFrame: { position: 'absolute', top: '-15px', left: '-15px', width: '60px', height: '60px', borderTop: '2px solid var(--color-accent)', borderLeft: '2px solid var(--color-accent)' },
-  tileGlow: { position: 'absolute', inset: 0, background: 'radial-gradient(circle, rgba(212,175,55,0.1), transparent 70%)' },
+  tileGlow: { position: 'absolute', inset: 0, background: 'radial-gradient(circle, rgba(200,165,107,0.1), transparent 70%)' },
   narrativeRight: { flex: '1', minWidth: '300px', position: 'relative', zIndex: 5 },
-  narrativeCard: { padding: '3.5rem', backgroundColor: '#050505', border: '1px solid rgba(212,175,55,0.2)', borderRadius: '4px' },
+  narrativeCard: { padding: '3.5rem', backgroundColor: 'var(--color-surface-raised)', border: '1px solid rgba(200,165,107,0.2)', borderRadius: '4px' },
   narrativeList: { display: 'flex', flexDirection: 'column', gap: '2rem' },
   narrativeItem: { display: 'flex', gap: '1.2rem', alignItems: 'flex-start', marginBottom: '1.5rem' },
-  narrativeIconBox: { width: '45px', height: '45px', borderRadius: '50%', border: '1px solid rgba(212,175,55,0.2)', color: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, backgroundColor: 'rgba(212,175,55,0.05)' },
+  narrativeIconBox: { width: '45px', height: '45px', borderRadius: '50%', border: '1px solid rgba(200,165,107,0.2)', color: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, backgroundColor: 'rgba(200,165,107,0.05)' },
   narrativeText: { flex: 1 },
-  narrativeTitle: { fontSize: '1.1rem', color: '#fff', fontFamily: 'var(--font-heading)', marginBottom: '0.3rem', letterSpacing: '1px' },
+  narrativeTitle: { fontSize: '1.1rem', color: 'var(--color-text)', fontFamily: 'var(--font-heading)', marginBottom: '0.3rem', letterSpacing: '1px' },
   narrativeDesc: { color: 'var(--color-text-muted)', fontSize: '0.85rem', lineHeight: '1.6' },
   roomsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem' },
-  roomCard: { backgroundColor: '#000', border: '1px solid rgba(255,255,255,0.05)', cursor: 'pointer', overflow: 'hidden' },
+  roomCard: { backgroundColor: 'var(--color-surface-raised)', border: '1px solid rgba(255,255,255,0.05)', cursor: 'pointer', overflow: 'hidden' },
   roomImage: { height: '350px', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', transition: 'transform 0.6s' },
   roomImageOverlay: { position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.8))' },
-  roomPriceTag: { position: 'absolute', top: '20px', left: '20px', backgroundColor: 'var(--color-accent)', color: '#000', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 700 },
+  roomPriceTag: { position: 'absolute', top: '20px', left: '20px', backgroundColor: 'var(--color-accent)', color: 'var(--color-primary)', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 700 },
   roomContent: { padding: '2rem', textAlign: 'left' },
-  roomTitle: { fontSize: '1.5rem', color: '#fff', fontFamily: 'var(--font-heading)', marginBottom: '0.5rem' },
+  roomTitle: { fontSize: '1.5rem', color: 'var(--color-text)', fontFamily: 'var(--font-heading)', marginBottom: '0.5rem' },
   roomSpecs: { color: 'var(--color-accent)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 },
   roomMiniDesc: { color: 'var(--color-text-muted)', fontSize: '0.9rem', lineHeight: '1.6', marginTop: '1rem', marginBottom: '2rem' },
   roomAction: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '8px', cursor: 'pointer' },
-  exploreBtn: { color: '#fff', fontSize: '0.75rem', letterSpacing: '2px', fontWeight: 700, transition: 'all 0.4s ease' },
+  exploreBtn: { color: 'var(--color-text)', fontSize: '0.75rem', letterSpacing: '2px', fontWeight: 700, transition: 'all 0.4s ease' },
   exploreArrow: { color: 'var(--color-accent)', opacity: 0, transform: 'translateX(-10px)', transition: 'all 0.4s ease' },
   btnLine: { width: '40px', height: '1.5px', backgroundColor: 'var(--color-accent)', transition: 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)' },
-  viewAllLink: { display: 'flex', alignItems: 'center', gap: '12px', padding: '0.8rem 2rem', border: '1px solid var(--color-accent)', color: '#fff', textDecoration: 'none', fontSize: '0.75rem', letterSpacing: '3px', fontWeight: 700, textTransform: 'uppercase' },
+  viewAllLink: { display: 'flex', alignItems: 'center', gap: '12px', padding: '0.8rem 2rem', border: '1px solid var(--color-accent)', color: 'var(--color-text)', textDecoration: 'none', fontSize: '0.75rem', letterSpacing: '3px', fontWeight: 700, textTransform: 'uppercase' },
   galleryHeaderFrame: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '16px', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.05)' },
   galleryHeaderLeft: { textAlign: 'left' },
   galleryHeaderRight: { paddingBottom: '0px' },
-  galleryTitle: { fontSize: 'clamp(2rem, 4vw, 3.2rem)', color: '#fff', marginTop: '0', fontWeight: 400, letterSpacing: '0.5px', fontFamily: 'var(--font-body)' },
-  viewAllPhotosBtn: { padding: '0.7rem 2rem', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', textDecoration: 'none', fontSize: '0.65rem', letterSpacing: '2px', fontWeight: 700, textTransform: 'uppercase' },
-  visualStoryGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gridAutoRows: '280px', gap: '4px', backgroundColor: '#000', borderRadius: '4px', overflow: 'hidden' },
+  galleryTitle: { fontSize: 'clamp(2rem, 4vw, 3.2rem)', color: 'var(--color-text)', marginTop: '0', fontWeight: 400, letterSpacing: '0.5px', fontFamily: 'var(--font-body)' },
+  viewAllPhotosBtn: { padding: '0.7rem 2rem', border: '1px solid rgba(255,255,255,0.2)', color: 'var(--color-text)', textDecoration: 'none', fontSize: '0.65rem', letterSpacing: '2px', fontWeight: 700, textTransform: 'uppercase' },
+  visualStoryGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gridAutoRows: '280px', gap: '4px', backgroundColor: 'var(--color-surface-deep)', borderRadius: '4px', overflow: 'hidden' },
   galleryTile: { backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', overflow: 'hidden', cursor: 'pointer', transition: 'all 0.6s ease' },
   tileOverlay: { position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.2)', transition: 'background-color 0.4s' },
   journalContainer: { textAlign: 'center', maxWidth: '900px', margin: '0 auto', padding: '2rem 0' },
   journalHeader: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginBottom: '2rem' },
-  journalLine: { width: '40px', height: '1px', backgroundColor: 'rgba(212, 175, 55, 0.5)' },
+  journalLine: { width: '40px', height: '1px', backgroundColor: 'rgba(200, 165, 107, 0.5)' },
   journalBadge: { color: 'var(--color-accent)', fontSize: '0.75rem', letterSpacing: '4px', fontWeight: 600, textTransform: 'uppercase', fontFamily: 'var(--font-body)' },
-  journalQuote: { fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)', fontStyle: 'italic', color: '#fff', lineHeight: '1.6', marginBottom: '3rem', fontWeight: 300 },
+  journalQuote: { fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)', fontStyle: 'italic', color: 'var(--color-text)', lineHeight: '1.6', marginBottom: '3rem', fontWeight: 300 },
   journalAuthor: { fontSize: '0.85rem', letterSpacing: '3px', color: 'var(--color-text-muted)', textTransform: 'uppercase', fontWeight: 600 },
   journalPagination: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '4rem' },
   pagDot: { height: '2px', backgroundColor: 'rgba(255,255,255,0.2)' },
@@ -512,7 +512,7 @@ const styles = {
   diningText: { textAlign: 'left' },
   ctaSection: { height: '50vh', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', position: 'relative' },
   ctaOverlay: { position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  ctaTitle: { fontSize: 'clamp(2rem, 5vw, 4rem)', color: '#fff', fontFamily: 'var(--font-heading)', marginBottom: '3rem' },
+  ctaTitle: { fontSize: 'clamp(2rem, 5vw, 4rem)', color: 'var(--color-text)', fontFamily: 'var(--font-heading)', marginBottom: '3rem' },
   ctaButtonRow: { display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' },
   ctaBtn: { padding: '1.2rem 3.5rem', borderRadius: '0', letterSpacing: '2px', fontWeight: 700 }
 };

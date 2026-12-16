@@ -207,7 +207,7 @@ const styles = {
     flexDirection: 'column',
     gap: '1rem',
     padding: '2rem 1.5rem',
-    backgroundColor: '#000',
+    backgroundColor: 'var(--color-surface-raised)',
     borderRadius: '8px',
     border: '1px solid rgba(255,255,255,0.1)',
     transition: 'transform 0.3s ease',
@@ -237,7 +237,7 @@ const styles = {
     padding: '2.5rem',
     borderRadius: '12px',
     border: '1px solid rgba(255,255,255,0.1)',
-    backgroundColor: '#000'
+    backgroundColor: 'var(--color-surface-raised)'
   },
   priceHeader: {
     marginBottom: '2rem',

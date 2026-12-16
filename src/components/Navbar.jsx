@@ -154,7 +154,7 @@ const Navbar = () => {
                     style={{ 
                       background: 'none', 
                       border: 'none', 
-                      color: '#FFF', 
+                      color: 'var(--color-text)',
                       padding: '0.5rem',
                       display: 'flex',
                       alignItems: 'center'

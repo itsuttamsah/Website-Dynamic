@@ -83,7 +83,7 @@ const Events = () => {
             </div>
             <div className="plan-actions" style={styles.planActions}>
               <button className="btn btn-primary" style={styles.planBtn} onClick={() => openBookingModal('event')}>GET IN TOUCH</button>
-              <button className="btn btn-outline" style={{ ...styles.planBtn, borderColor: 'rgba(255,255,255,0.2)', color: '#FFF' }}>DOWNLOAD BROCHURE</button>
+              <button className="btn btn-outline" style={{ ...styles.planBtn, borderColor: 'rgba(255,255,255,0.2)', color: 'var(--color-text)' }}>DOWNLOAD BROCHURE</button>
             </div>
           </div>
         </div>
@@ -94,8 +94,8 @@ const Events = () => {
 
 const styles = {
   page: {
-    backgroundColor: '#0A0A0A',
-    color: '#FFF',
+    backgroundColor: 'var(--color-background)',
+    color: 'var(--color-text)',
     overflowX: 'hidden',
   },
   hero: {
@@ -143,14 +143,14 @@ const styles = {
     margin: '0 auto',
     lineHeight: '1.6',
   },
-  introSection: { padding: '6rem 0', backgroundColor: '#050505' },
+  introSection: { padding: '6rem 0', backgroundColor: 'var(--color-surface)' },
   introFlex: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
   introLeft: { maxWidth: '700px' },
   sectionTitle: { fontSize: '2.5rem', fontFamily: 'var(--font-heading)', marginBottom: '1rem' },
   sectionDesc: { fontSize: '1rem', color: 'var(--color-text-muted)', maxWidth: '500px' },
   showcaseSection: { padding: '10px 0' },
   showcaseGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' },
-  eventCard: { backgroundColor: '#000', borderRadius: '0', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', transition: 'all 0.4s ease' },
+  eventCard: { backgroundColor: 'var(--color-surface-raised)', borderRadius: '0', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', transition: 'all 0.4s ease' },
   eventImage: { height: '350px', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' },
   imageOverlay: { position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.2)' },
   eventCardContent: { padding: '3rem' },
@@ -165,7 +165,7 @@ const styles = {
   ctaBtn: { width: '100%', padding: '1.2rem', fontSize: '0.9rem', letterSpacing: '2px', fontWeight: '700' },
   planSection: {
     padding: '10px 0',
-    backgroundColor: '#0A0A0A',
+    backgroundColor: 'var(--color-background)',
   },
   planCard: {
     padding: '5rem',
@@ -176,7 +176,7 @@ const styles = {
     gap: '3rem',
     borderRadius: '15px',
     border: '1px solid rgba(255,255,255,0.1)',
-    backgroundColor: '#000'
+    backgroundColor: 'var(--color-surface-raised)'
   },
   planText: {
     flex: '1',

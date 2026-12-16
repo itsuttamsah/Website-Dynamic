@@ -72,6 +72,7 @@ const HomeSection = () => {
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <span style={{ fontSize: '0.65rem', fontWeight: '800', opacity: 0.5 }}>{tempVisibility[section] ? 'ON' : 'OFF'}</span>
         <button 
+          className="admin-toggle-control"
           onClick={() => setTempVisibility(prev => ({ ...prev, [section]: !prev[section] }))}
           style={{ 
             ...S.toggleBtn, 

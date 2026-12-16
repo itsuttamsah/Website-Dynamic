@@ -3,7 +3,7 @@ import { Play, X, Clock, Tag } from 'lucide-react';
 import { useHotel } from '../context/HotelContext';
 
 const styles = {
-  page: { backgroundColor: '#0A0A0A', color: '#FFF', minHeight: '100vh', paddingBottom: '10rem' },
+  page: { backgroundColor: 'var(--color-background)', color: 'var(--color-text)', minHeight: '100vh', paddingBottom: '10rem' },
   heroSection: { position: 'relative', height: '80vh', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: '90px' },
   heroBg: { position: 'absolute', inset: 0, backgroundSize: 'cover', backgroundPosition: 'center', transform: 'scale(1.1)', filter: 'brightness(0.8)' },
   heroContent: { position: 'relative', zIndex: 1, padding: '0 2rem' },
@@ -24,12 +24,12 @@ const styles = {
   },
   playBtnLarge: { 
     width: '100px', height: '100px', borderRadius: '50%', border: '2px solid #fff', 
-    display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(212,175,55,0.2)',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(200,165,107,0.2)',
     backdropFilter: 'blur(5px)', transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)', marginBottom: '3rem'
   },
   featuredContent: { position: 'absolute', bottom: '4rem', left: '4rem', textAlign: 'left' },
   featuredTag: { color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '3px', fontSize: '0.8rem', fontWeight: 700, marginBottom: '1rem', display: 'block' },
-  featuredTitle: { fontSize: '3rem', fontFamily: 'var(--font-heading)', color: '#fff', margin: '0 0 1.5rem', fontWeight: 300 },
+  featuredTitle: { fontSize: '3rem', fontFamily: 'var(--font-heading)', color: 'var(--color-text)', margin: '0 0 1.5rem', fontWeight: 300 },
   featuredMeta: { display: 'flex', gap: '2rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' },
   
   gridSection: { padding: '8rem 2rem 0' },
@@ -51,16 +51,16 @@ const styles = {
   duration: { position: 'absolute', bottom: '1rem', right: '1rem', backgroundColor: 'rgba(0,0,0,0.8)', padding: '4px 10px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 },
   tourInfo: { textAlign: 'left' },
   tourCat: { color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.7rem', fontWeight: 700, marginBottom: '0.5rem', display: 'block' },
-  tourTitle: { fontSize: '1.3rem', fontFamily: 'var(--font-heading)', color: '#fff', fontWeight: 300 },
+  tourTitle: { fontSize: '1.3rem', fontFamily: 'var(--font-heading)', color: 'var(--color-text)', fontWeight: 300 },
   
   /* Modal */
   modalOverlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.98)', zIndex: 9000, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(20px)' },
   modalContent: { position: 'relative', width: '90%', maxWidth: '1200px', height: '70vh', backgroundColor: '#000', borderRadius: '15px', overflow: 'hidden', boxShadow: '0 40px 100px rgba(0,0,0,0.8)' },
   iframe: { border: 'none' },
-  closeBtn: { position: 'absolute', top: '40px', right: '40px', background: 'none', border: 'none', color: '#FFF', cursor: 'pointer', zIndex: 9001, opacity: 0.6, transition: 'all 0.3s' },
+  closeBtn: { position: 'absolute', top: '40px', right: '40px', background: 'none', border: 'none', color: 'var(--color-text)', cursor: 'pointer', zIndex: 9001, opacity: 0.6, transition: 'all 0.3s' },
   modalCaption: { position: 'absolute', bottom: '-80px', left: 0, width: '100%', textAlign: 'center' },
   modalCat: { color: 'var(--color-accent)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '5px', marginBottom: '0.5rem', display: 'block' },
-  modalTitle: { fontSize: '1.8rem', fontFamily: 'var(--font-heading)', color: '#FFF', fontWeight: 300 },
+  modalTitle: { fontSize: '1.8rem', fontFamily: 'var(--font-heading)', color: 'var(--color-text)', fontWeight: 300 },
 
   scrollIndicator: {
     position: 'absolute', bottom: '30px', left: '50%', transform: 'translateX(-50%)',

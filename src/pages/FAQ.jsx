@@ -113,7 +113,7 @@ const styles = {
     background: 'none',
     border: 'none',
     cursor: 'pointer',
-    color: '#FFF',
+    color: 'var(--color-text)',
   },
   questionText: {
     fontSize: '1.2rem',

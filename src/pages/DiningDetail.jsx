@@ -11,7 +11,7 @@ const DiningDetail = () => {
   const venue = dining[slug];
 
   if (!venue) {
-    return <div style={{ padding: '10rem', textAlign: 'center', color: '#FFF' }}>Venue not found.</div>;
+    return <div style={{ padding: '10rem', textAlign: 'center', color: 'var(--color-text)' }}>Venue not found.</div>;
   }
 
   return (
@@ -144,8 +144,8 @@ const DiningDetail = () => {
 
 const styles = {
   page: { 
-    backgroundColor: '#0A0A0A', 
-    color: '#FFF',
+    backgroundColor: 'var(--color-background)',
+    color: 'var(--color-text)',
     minHeight: '100vh'
   },
   hero: {
@@ -260,7 +260,7 @@ const styles = {
     borderRadius: '15px',
     border: '1px solid rgba(255,255,255,0.1)', 
     textAlign: 'center',
-    backgroundColor: '#000'
+    backgroundColor: 'var(--color-surface-raised)'
   },
   resTitle: { 
     fontSize: '2.2rem', 

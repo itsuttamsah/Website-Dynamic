@@ -20,7 +20,7 @@ const EventDetail = () => {
 
   if (!event) {
     return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', backgroundColor: '#0A0A0A' }}>
+      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-text)', backgroundColor: 'var(--color-background)' }}>
         <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem' }}>Venue Category Not Found</h2>
       </div>
     );
@@ -165,8 +165,8 @@ const EventDetail = () => {
 
 const styles = {
   page: {
-    backgroundColor: '#0A0A0A',
-    color: '#FFF',
+    backgroundColor: 'var(--color-background)',
+    color: 'var(--color-text)',
     minHeight: '100vh',
   },
   hero: {
@@ -262,7 +262,7 @@ const styles = {
     alignItems: 'center',
     gap: '1.5rem',
     padding: '2rem',
-    backgroundColor: '#000',
+    backgroundColor: 'var(--color-surface-raised)',
     borderRadius: '15px',
     border: '1px solid rgba(255,255,255,0.1)',
   },
@@ -299,7 +299,7 @@ const styles = {
     alignItems: 'center',
     gap: '1.2rem',
     padding: '1.5rem',
-    backgroundColor: '#000',
+    backgroundColor: 'var(--color-surface-raised)',
     borderRadius: '10px',
     border: '1px solid rgba(255,255,255,0.1)',
   },
@@ -310,7 +310,7 @@ const styles = {
   },
   packageCard: {
     padding: '3rem',
-    backgroundColor: '#000',
+    backgroundColor: 'var(--color-surface-raised)',
     borderRadius: '20px',
     border: '1px solid rgba(255,255,255,0.1)',
   },
@@ -351,7 +351,7 @@ const styles = {
     borderRadius: '25px',
     border: '1px solid rgba(255,255,255,0.1)',
     textAlign: 'center',
-    backgroundColor: '#000'
+    backgroundColor: 'var(--color-surface-raised)'
   },
   cardTitle: {
     fontSize: '1.6rem',

@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --color-primary: #121212;
-  --color-primary-light: #242424;
-  --color-accent: #D4AF37;
-  /* Gold */
-  --color-accent-hover: #F3E5AB;
-  /* Light Gold */
-  --color-text: #FFFFFF;
-  --color-text-muted: #A0A0A0;
-  --color-background: #0A0A0A;
+  --color-primary: #1C2022;
+  --color-primary-light: #292E30;
+  --color-accent: #C8A56B;
+  --color-accent-hover: #E2C892;
+  --color-text: #F5F1E8;
+  --color-text-muted: #B9B5AC;
+  --color-background: #141719;
+  --color-surface: #1C2022;
+  --color-surface-raised: #23282A;
+  --color-surface-deep: #101214;
 
   --font-heading: 'Playfair Display', serif;
   --font-body: 'Poppins', sans-serif;
@@ -57,12 +58,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(200, 165, 107, 0.3);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.5);
+  background: rgba(200, 165, 107, 0.5);
 }
 
 h1,

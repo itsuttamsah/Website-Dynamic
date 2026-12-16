@@ -120,8 +120,8 @@ const Footer = () => {
 
 const styles = {
   footer: {
-    backgroundColor: '#050505',
-    color: '#FFF',
+    backgroundColor: 'var(--color-surface-deep)',
+    color: 'var(--color-text)',
     padding: '6rem 0 2rem',
     borderTop: '1px solid rgba(255,255,255,0.05)',
   },
@@ -144,7 +144,7 @@ const styles = {
     fontSize: '1.8rem',
     fontWeight: '700',
     textDecoration: 'none',
-    color: '#FFF',
+    color: 'var(--color-text)',
     fontFamily: 'var(--font-heading)',
     letterSpacing: '2px',
   },
@@ -165,7 +165,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: '#FFF',
+    color: 'var(--color-text)',
     textDecoration: 'none',
     transition: 'all 0.3s ease',
     ':hover': {
@@ -233,7 +233,7 @@ const styles = {
     backgroundColor: 'rgba(255,255,255,0.05)',
     border: '1px solid rgba(255,255,255,0.1)',
     borderRight: 'none',
-    color: '#FFF',
+    color: 'var(--color-text)',
     borderRadius: '4px 0 0 4px',
   },
   newsletterBtn: {

@@ -143,7 +143,7 @@ const S = {
   modalClose: { position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: 'var(--color-accent)', cursor: 'pointer', opacity: 0.6 },
   modalIcon: { color: 'var(--color-accent)', marginBottom: '2rem', display: 'flex', justifyContent: 'center' },
   modalTag: { color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '3px', fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '1rem' },
-  modalTitle: { fontSize: '2.2rem', fontFamily: 'var(--font-heading)', color: '#fff', marginBottom: '1.5rem', fontWeight: 300 },
+  modalTitle: { fontSize: '2.2rem', fontFamily: 'var(--font-heading)', color: 'var(--color-text)', marginBottom: '1.5rem', fontWeight: 300 },
   modalDesc: { color: 'rgba(255,255,255,0.7)', lineHeight: '1.8', marginBottom: '2.5rem', fontSize: '1rem' },
   modalBtn: { padding: '1.2rem 3rem', letterSpacing: '2px', display: 'inline-block' },
   modalBody: { textAlign: 'center' },
@@ -164,7 +164,7 @@ const S = {
     width: '32px',
     height: '32px',
     backgroundColor: '#000', // Black circular button
-    color: '#fff',
+    color: 'var(--color-text)',
     border: 'none',
     cursor: 'pointer',
     display: 'flex',
@@ -193,7 +193,7 @@ const S = {
   graphicTitle: {
     fontSize: '1.4rem',
     fontFamily: 'var(--font-heading)',
-    color: '#fff', // White title on gold
+    color: 'var(--color-text)',
     marginBottom: '0.4rem',
     fontWeight: 700,
     textTransform: 'uppercase',
@@ -214,8 +214,8 @@ const styles = {
     zIndex: 1000,
   },
   topBar: {
-    backgroundColor: '#121212',
-    borderBottom: '1px solid rgba(212, 175, 55, 0.2)',
+    backgroundColor: 'var(--color-primary)',
+    borderBottom: '1px solid rgba(200, 165, 107, 0.2)',
     padding: '0.8rem 0',
     animation: 'slideDown 0.5s ease-out'
   },
@@ -242,7 +242,7 @@ const styles = {
   },
   message: {
     fontSize: '0.9rem',
-    color: '#fff',
+    color: 'var(--color-text)',
     margin: 0,
     fontWeight: 400
   },
@@ -261,7 +261,7 @@ const styles = {
   closeBtn: {
     background: 'none',
     border: 'none',
-    color: '#fff',
+    color: 'var(--color-text)',
     cursor: 'pointer',
     opacity: 0.5,
     padding: '0.5rem',
@@ -278,8 +278,8 @@ const styles = {
     backdropFilter: 'blur(8px)'
   },
   modal: {
-    backgroundColor: '#1a1a1a',
-    border: '1px solid rgba(212, 175, 55, 0.3)',
+    backgroundColor: 'var(--color-surface-raised)',
+    border: '1px solid rgba(200, 165, 107, 0.3)',
     borderRadius: '4px',
     width: '90%',
     maxWidth: '500px',

@@ -41,15 +41,15 @@ const LegalPage = () => {
 
 const S = {
   page: {
-    backgroundColor: '#0A0A0A',
-    color: '#FFF',
+    backgroundColor: 'var(--color-background)',
+    color: 'var(--color-text)',
     minHeight: '100vh',
     paddingBottom: '5rem',
   },
   hero: {
     padding: '12rem 0 6rem',
     textAlign: 'center',
-    backgroundColor: '#111',
+    backgroundColor: 'var(--color-surface-deep)',
     borderBottom: '1px solid rgba(255,255,255,0.05)',
   },
   title: {
@@ -69,7 +69,7 @@ const S = {
     padding: '5rem 0',
   },
   card: {
-    backgroundColor: '#161616',
+    backgroundColor: 'var(--color-surface-raised)',
     border: '1px solid rgba(255,255,255,0.05)',
     borderRadius: '4px',
     padding: '4rem',
@@ -79,7 +79,7 @@ const S = {
   contentText: {
     lineHeight: '1.8',
     fontSize: '1.1rem',
-    color: 'rgba(255,255,255,0.8)',
+    color: 'var(--color-text)',
   },
   paragraph: {
     marginBottom: '1.5rem',
@@ -87,7 +87,7 @@ const S = {
   infoBox: {
     marginTop: '4rem',
     padding: '2.5rem',
-    backgroundColor: 'rgba(212,175,55,0.05)',
+    backgroundColor: 'rgba(200,165,107,0.05)',
     borderLeft: '4px solid var(--color-accent)',
     borderRadius: '0 4px 4px 0',
   },
@@ -98,12 +98,12 @@ const S = {
     fontFamily: 'var(--font-heading)',
   },
   infoText: {
-    color: 'rgba(255,255,255,0.6)',
+    color: 'var(--color-text-muted)',
     marginBottom: '1.5rem',
     fontSize: '0.95rem',
   },
   contactLink: {
-    color: '#FFF',
+    color: 'var(--color-text)',
     textDecoration: 'none',
     fontWeight: '600',
     fontSize: '0.85rem',

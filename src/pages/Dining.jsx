@@ -101,8 +101,8 @@ const Dining = () => {
 
 const styles = {
   page: {
-    backgroundColor: '#0A0A0A',
-    color: '#FFF',
+    backgroundColor: 'var(--color-background)',
+    color: 'var(--color-text)',
     overflowX: 'hidden',
   },
   hero: {
@@ -149,14 +149,14 @@ const styles = {
     margin: '0 auto',
     lineHeight: '1.6',
   },
-  introSection: { padding: '6rem 0', backgroundColor: '#050505' },
+  introSection: { padding: '6rem 0', backgroundColor: 'var(--color-surface)' },
   introFlex: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
   introLeft: { maxWidth: '700px' },
   sectionTitle: { fontSize: '2.5rem', fontFamily: 'var(--font-heading)', marginBottom: '1rem' },
   sectionDesc: { fontSize: '1rem', color: 'var(--color-text-muted)', maxWidth: '500px' },
-  showcaseSection: { padding: '4rem 0 10rem', backgroundColor: '#0A0A0A' },
+  showcaseSection: { padding: '4rem 0 10rem', backgroundColor: 'var(--color-background)' },
   showcaseGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' },
-  diningCard: { backgroundColor: '#000', borderRadius: '0', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', transition: 'all 0.4s ease' },
+  diningCard: { backgroundColor: 'var(--color-surface-raised)', borderRadius: '0', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)', transition: 'all 0.4s ease' },
   diningImage: { height: '350px', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' },
   imageOverlay: { position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.2)' },
   cardContent: { padding: '3rem' },

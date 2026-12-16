@@ -175,7 +175,7 @@ const BookingModal = () => {
                     onClick={() => setBookingType(type.id)}
                     style={{
                       flex: 1, padding: '0.8rem', borderRadius: '8px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.85rem',
-                      border: bookingType === type.id ? 'none' : '1px solid rgba(212,175,55,0.3)',
+                      border: bookingType === type.id ? 'none' : '1px solid rgba(200,165,107,0.3)',
                       backgroundColor: bookingType === type.id ? '#d4af37' : 'transparent',
                       color: bookingType === type.id ? '#fff' : '#8c7a42',
                       transition: 'all 0.2s'
@@ -656,7 +656,7 @@ const S = {
   input: {
     width: '100%',
     padding: '0.9rem 1rem 0.9rem 2.8rem',
-    border: '1px solid rgba(212,175,55,0.3)',
+    border: '1px solid rgba(200,165,107,0.3)',
     borderRadius: '6px',
     fontSize: '1rem',
     color: '#333',
@@ -667,7 +667,7 @@ const S = {
   select: {
     width: '100%',
     padding: '0.9rem 2.5rem 0.9rem 2.8rem',
-    border: '1px solid rgba(212,175,55,0.3)',
+    border: '1px solid rgba(200,165,107,0.3)',
     borderRadius: '6px',
     fontSize: '1rem',
     color: '#333',
@@ -679,7 +679,7 @@ const S = {
   textarea: {
     width: '100%',
     padding: '1rem',
-    border: '1px solid rgba(212,175,55,0.3)',
+    border: '1px solid rgba(200,165,107,0.3)',
     borderRadius: '6px',
     fontSize: '1rem',
     color: '#333',
@@ -726,7 +726,7 @@ const S = {
     width: '80px',
     height: '80px',
     borderRadius: '50%',
-    backgroundColor: 'rgba(212,175,55,0.1)',
+    backgroundColor: 'rgba(200,165,107,0.1)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -746,7 +746,7 @@ const S = {
   },
   summaryCard: {
     backgroundColor: '#fff',
-    border: '1px solid rgba(212,175,55,0.2)',
+    border: '1px solid rgba(200,165,107,0.2)',
     borderRadius: '8px',
     padding: '1.5rem',
     width: '100%',
@@ -778,9 +778,9 @@ const S = {
   uploadWrapper: {
     width: '100%',
     height: '140px',
-    border: '2px dashed rgba(212,175,55,0.4)',
+    border: '2px dashed rgba(200,165,107,0.4)',
     borderRadius: '8px',
-    backgroundColor: 'rgba(212,175,55,0.02)',
+    backgroundColor: 'rgba(200,165,107,0.02)',
     position: 'relative',
     overflow: 'hidden',
     transition: 'all 0.2s',
