@@ -8,12 +8,13 @@ import {
   UserRound,
 } from 'lucide-react';
 import { useHotel } from '../context/HotelContext';
+import { clearAdminAuthentication } from '../services/apiClient';
 import './login.css';
 
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { companyDetails, notify, API_URL, logActivity, fetchAllSettings } = useHotel();
+  const { companyDetails, API_URL, logActivity, fetchAllSettings } = useHotel();
   const [credentials, setCredentials] = useState({ username: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -38,12 +39,11 @@ const Login = () => {
       const data = await response.json();
 
       if (response.ok && data.success) {
+        clearAdminAuthentication();
         localStorage.setItem('adminToken', data.token);
-        localStorage.setItem('isAdminAuthenticated', 'true');
-        sessionStorage.setItem('isAdminAuthenticated', 'true');
+        localStorage.setItem('adminLastActivityAt', String(Date.now()));
         await fetchAllSettings();
         logActivity('Login');
-        notify('Login successful! Welcome back.', 'success');
         navigate('/admin');
       } else {
         setError(data.message || 'Invalid credentials. Please try again.');
@@ -62,11 +62,6 @@ const Login = () => {
         <div className="admin-login__brand-copy">
           <p className="admin-login__eyebrow">Website Management Portal</p>
           <h1>Manage Your <span>Website</span></h1>
-        </div>
-
-        <div className="admin-login__brand-footer">
-          <span>{brandName}</span>
-          <Link to="/">Return to website</Link>
         </div>
       </section>
 
@@ -148,7 +143,22 @@ const Login = () => {
             </div>
           </form>
         </div>
+        <div className="admin-login__mobile-footer">
+          <span>{brandName}</span>
+          <Link to="/">Return to Website</Link>
+        </div>
       </section>
+
+      <Link to="/" className="admin-login__desktop-return">Return to Website</Link>
+
+      <div className="admin-login__website-credit">
+        <span className="admin-login__website-credit-label">Website By:</span>
+        <img
+          className="admin-login__company-logo"
+          src="/assets/white-logo.png"
+          alt="Suhani software company logo"
+        />
+      </div>
     </main>
   );
 };

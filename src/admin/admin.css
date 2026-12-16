@@ -23,7 +23,7 @@
 .admin-root *::before,
 .admin-root *::after {
   box-sizing: border-box;
-  font-family: inherit;
+  font-family: inherit !important;
 }
 
 .admin-root h1,
@@ -43,18 +43,55 @@
 }
 
 .admin-root button {
-  font-family: inherit;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  line-height: 1.2;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.admin-root button:not(.admin-toggle-control),
+.admin-root :where(button:not(.admin-toggle-control):not(.admin-action-btn):not(.admin-nav-item):not(.admin-add-card):not(.admin-dashboard__action):not(:has(> svg:only-child)):not(:has(> img:only-child))),
 .admin-root a[class~="btn"],
 .admin-root a[class*="btn-"],
 .admin-root a.admin-action-btn {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 18px !important;
+  border-radius: 4px !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+}
+
+.admin-root button:has(> svg:only-child):not(.admin-page-header__action):not(.admin-template-preview-btn):not(.admin-dashboard__export),
+.admin-root button:has(> img:only-child),
+.admin-root .admin-action-btn,
+.admin-root a.admin-action-btn {
+  width: 26px;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+}
+
+.admin-root :where(button).btn-sm,
+.admin-root :where(button).admin-btn-sm,
+.admin-root a.btn-sm,
+.admin-root a.admin-btn-sm {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+}
+
+.admin-root :where(button).btn-lg,
+.admin-root :where(button).admin-btn-lg,
+.admin-root a.btn-lg,
+.admin-root a.admin-btn-lg {
+  height: 40px !important;
   min-height: 40px !important;
-border-radius: 4px !important;
-  font-size: 0.875rem !important;
-  line-height: 1.25;
+  padding: 0 24px !important;
+  font-size: 14px !important;
 }
 
 .admin-root button:focus-visible,
@@ -77,22 +114,130 @@ border-radius: 4px !important;
   box-shadow: 2px 0 8px rgba(10, 47, 75, 0.035);
 }
 
-.admin-sidebar > div:first-child {
+.admin-sidebar > .admin-sidebar__brand {
+  display: flex;
+  width: 100%;
+  text-decoration: none;
   background: #fff !important;
   border-bottom: 1px solid var(--admin-border) !important;
 }
 
-.admin-sidebar > div:first-child span,
-.admin-sidebar > div:first-child svg {
+.admin-sidebar > .admin-sidebar__brand span,
+.admin-sidebar > .admin-sidebar__brand svg {
   color: var(--admin-primary) !important;
 }
 
+.admin-sidebar__brand-logo {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.admin-root.admin-dashboard-container {
+  min-height: 0;
+  background: transparent !important;
+}
+
+.admin-dashboard-container .admin-dashboard__header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+}
+
+.admin-dashboard-container .admin-dashboard__export {
+  display: inline-flex;
+  flex: 0 0 144px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 144px !important;
+  min-width: 144px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 14px 0 7px !important;
+  border: 1px solid var(--admin-primary) !important;
+  border-radius: 5px !important;
+  color: #fff !important;
+  background: var(--admin-primary) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.admin-dashboard-container .admin-dashboard__export-icon {
+  display: inline-flex;
+  flex: 0 0 26px;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  color: var(--admin-cream);
+  background: rgba(244, 235, 208, 0.14);
+}
+
+.admin-dashboard-container .admin-dashboard__export > span:last-child {
+  flex: 0 0 auto;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.admin-dashboard-container .admin-dashboard__export:hover {
+  background: #244568 !important;
+  box-shadow: 0 3px 8px rgba(24, 50, 79, 0.18);
+  transform: translateY(-1px);
+}
+
+.admin-dashboard-container .admin-dashboard__date {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e4dcc6;
+  border-radius: 4px;
+  color: #725d22;
+  background: #f5f1e6;
+  white-space: nowrap;
+}
+
+.admin-dashboard-container .admin-dashboard__date span {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-sidebar-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 6px;
+}
+
 .admin-sidebar-search {
-  height: 38px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 38px !important;
   border: 1px solid var(--admin-border) !important;
-  border-radius: 4px !important;
+  border-radius: 8px !important;
   color: var(--admin-text) !important;
   background: #fff !important;
+  outline: none;
+}
+
+.admin-sidebar-search-icon {
+  position: absolute;
+  left: 28px;
+  color: #8a9aa3;
+  pointer-events: none;
 }
 
 .admin-sidebar-search::placeholder {
@@ -100,10 +245,13 @@ border-radius: 4px !important;
 }
 
 .admin-sidebar .admin-nav-item {
+  height: 40px !important;
   min-height: 40px;
+  padding: 0 1rem !important;
   border-left: 3px solid transparent !important;
   color: var(--admin-text-muted) !important;
   border-radius: 0 4px 4px 0 !important;
+  font-size: 14px !important;
 }
 
 .admin-sidebar .admin-nav-item:hover {
@@ -123,9 +271,13 @@ border-radius: 4px !important;
 }
 
 .admin-sidebar .admin-subnav-item {
+  height: 36px !important;
   min-height: 36px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
   color: #687985 !important;
   border-left: 2px solid transparent;
+  font-size: 14px !important;
 }
 
 .admin-sidebar .admin-subnav-item:hover,
@@ -242,7 +394,7 @@ border-radius: 4px !important;
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 0.5rem 0.65rem !important;
+  padding: 8px !important;
   color: #526773 !important;
   background: #f5f9fb !important;
   border: 0 !important;
@@ -258,13 +410,13 @@ border-radius: 4px !important;
 
 .admin-root .admin-table td,
 .admin-root .admin-dashboard__table-panel td {
-  padding: 0.55rem 0.65rem !important;
+  padding: 8px !important;
   color: #334255 !important;
   background: #fff;
   border: 0 !important;
   border-right: 1px solid var(--admin-border) !important;
   border-bottom: 1px solid #edf0f4 !important;
-  font-size: 0.84rem;
+  font-size: 14px !important;
   vertical-align: middle;
 }
 
@@ -352,16 +504,16 @@ border-radius: 4px !important;
 .admin-root .admin-textarea,
 .admin-root .admin-hero-input {
   border: 1px solid #d5dde7 !important;
-  border-radius: 8px !important;
+  border-radius: 4px !important;
   color: var(--admin-text) !important;
   background: #fff !important;
   box-shadow: none;
   min-width: 0;
   max-width: 100%;
-  min-height: 44px !important;
-  padding: 0.65rem 0.85rem !important;
-  font-size: 0.9rem !important;
-  line-height: 1.45;
+  min-height: 38px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 14px !important;
+  line-height: 1.4;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -428,13 +580,14 @@ border-radius: 4px !important;
 }
 
 .admin-root .admin-action-btn {
-  min-width: 34px;
-  min-height: 34px;
+  min-width: 26px !important;
+  min-height: 26px !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--admin-border) !important;
   border-radius: 4px !important;
+  padding: 0 !important;
   color: #526174;
   background: #fff;
   cursor: pointer;
@@ -565,10 +718,69 @@ border-radius: 4px !important;
 }
 
 .admin-root .admin-dashboard__action {
-  min-height: 90px;
-  padding: 1rem !important;
+  height: auto !important;
+  min-height: 72px !important;
+  padding: 0.75rem !important;
   border-radius: 11px !important;
   color: var(--admin-primary) !important;
+}
+
+.admin-root .admin-dashboard__header-actions {
+  flex-wrap: nowrap;
+}
+
+.admin-root .admin-dashboard__export {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.admin-root .admin-page-header__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 144px;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 4px !important;
+  color: #fff !important;
+  background: var(--admin-primary) !important;
+  white-space: nowrap;
+}
+
+.admin-root .admin-page-header {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-root .admin-page-header__action > svg {
+  flex: 0 0 auto;
+}
+
+.admin-root .admin-page-header__action > span {
+  white-space: nowrap;
+}
+
+.admin-root .admin-template-preview-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 4px !important;
+  color: var(--admin-primary) !important;
+  background: #fff !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.admin-root .admin-template-preview-btn:hover {
+  border-color: var(--admin-accent) !important;
+  background: #faf7ee !important;
 }
 
 .admin-root .admin-dashboard__action:hover {
@@ -630,12 +842,46 @@ border-radius: 4px !important;
 }
 
 @media (max-width: 700px) {
-  .admin-root button:not(.admin-toggle-control),
+  .admin-root button {
+    font-size: 13.5px !important;
+  }
+
+  .admin-root :where(button:not(.admin-toggle-control):not(.admin-action-btn):not(.admin-nav-item):not(.admin-add-card):not(.admin-dashboard__action):not(:has(> svg:only-child)):not(:has(> img:only-child))),
   .admin-root a[class~="btn"],
-  .admin-root a[class*="btn-"],
+  .admin-root a[class*="btn-"] {
+    height: 42px !important;
+    min-height: 42px !important;
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+    font-size: 13.5px !important;
+  }
+
+  .admin-root button:has(> svg:only-child):not(.admin-page-header__action):not(.admin-template-preview-btn):not(.admin-dashboard__export),
+  .admin-root button:has(> img:only-child),
+  .admin-root .admin-action-btn,
   .admin-root a.admin-action-btn {
-    min-width: 44px !important;
-    min-height: 44px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+  }
+
+  .admin-root :where(button).btn-sm,
+  .admin-root :where(button).admin-btn-sm,
+  .admin-root a.btn-sm,
+  .admin-root a.admin-btn-sm {
+    height: 34px !important;
+    min-height: 34px !important;
+    font-size: 12px !important;
+  }
+
+  .admin-root :where(button).btn-lg,
+  .admin-root :where(button).admin-btn-lg,
+  .admin-root a.btn-lg,
+  .admin-root a.admin-btn-lg {
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 15px !important;
   }
 
   .admin-root [style*="grid-template-columns"]:has(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
@@ -701,6 +947,24 @@ border-radius: 4px !important;
     flex-direction: column;
   }
 
+  .admin-root .admin-dashboard__header-actions {
+    flex-wrap: wrap;
+  }
+
+  .admin-root .admin-page-header__action {
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+
+  .admin-dashboard-container .admin-dashboard__header-actions {
+    flex-wrap: wrap;
+  }
+
+  .admin-dashboard-container .admin-dashboard__export {
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+
   .admin-root .admin-dashboard__stats {
     gap: 0.75rem !important;
   }
@@ -737,9 +1001,11 @@ border-radius: 4px !important;
   }
 
   .admin-root .admin-bookings__tabs button {
-    min-width: 0;
-    padding: 0.75rem 0.25rem !important;
-    font-size: 0.7rem !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 0.5rem 0.25rem !important;
+    font-size: 12px !important;
     line-height: 1.25;
     white-space: normal;
   }

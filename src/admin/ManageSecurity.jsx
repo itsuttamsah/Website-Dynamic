@@ -170,13 +170,17 @@ const ManageSecurity = () => {
                 />
               </div>
               <div style={S.formGroup}>
-                <label style={S.label}>Session Timeout (Mins)</label>
-                <input 
-                  type="number"
-                  style={S.transparentInput} 
-                  value={formData.sessionTimeout} 
-                  onChange={e => setFormData({...formData, sessionTimeout: e.target.value})}
+                <label style={S.label}>Admin Inactivity Timeout</label>
+                <input
+                  type="text"
+                  style={S.transparentInput}
+                  value="15 minutes"
+                  readOnly
+                  aria-describedby="admin-session-policy"
                 />
+                <small id="admin-session-policy">
+                  If all admin tabs close, the session expires after 3 minutes without a tab heartbeat.
+                </small>
               </div>
               <div style={{ ...S.formGroup, gridColumn: 'span 2' }}>
                 <div style={S.checkboxGroup}>

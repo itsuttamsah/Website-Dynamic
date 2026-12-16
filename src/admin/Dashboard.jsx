@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { 
   Bed, Users, Calendar, TrendingUp, MessageSquare, 
   ArrowUpRight, DollarSign, Activity, Bell, 
-  PlusCircle, Image as ImageIcon, FileText, Download 
+  PlusCircle, Image as ImageIcon, FileText, FileDown
 } from 'lucide-react';
 import { useHotel } from '../context/HotelContext';
 import { useNavigate } from 'react-router-dom';
@@ -52,7 +52,7 @@ const Dashboard = () => {
   const isDefaultPassword = adminSettings?.password === 'admin123' || adminSettings?.password === 'admin@123';
 
   return (
-    <div className="admin-dashboard-container" style={styles.container}>
+    <div className="admin-root admin-dashboard-container" style={styles.container}>
       {/* SECURITY WARNING */}
       {isDefaultPassword && (
         <div className="admin-dashboard__security-warning" style={styles.securityWarning}>
@@ -70,9 +70,17 @@ const Dashboard = () => {
             Executive Overview for <strong style={{color: '#bc9c22'}}>{companyDetails?.displayName || 'Hotel'}</strong>
           </p>
         </div>
-        <div style={styles.headerActions} className="no-print">
-          <button onClick={handleExportPDF} style={styles.exportBtn}><Download size={16} /> Export PDF</button>
-          <div style={styles.dateBox}>
+        <div style={styles.headerActions} className="no-print admin-dashboard__header-actions">
+          <button
+            onClick={handleExportPDF}
+            className="admin-dashboard__export"
+            type="button"
+            title="Export dashboard as PDF"
+          >
+            <span className="admin-dashboard__export-icon"><FileDown size={16} /></span>
+            <span>Export PDF</span>
+          </button>
+          <div className="admin-dashboard__date">
             <span style={styles.date}>{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
           </div>
         </div>
@@ -311,14 +319,6 @@ const styles = {
   title: { fontSize: '2.5rem', fontFamily: 'var(--font-heading)', color: '#584910', margin: 0 },
   subtitle: { color: '#7a6535', fontSize: '1.1rem' },
   headerActions: { display: 'flex', gap: '1rem', alignItems: 'center' },
-  exportBtn: {
-    backgroundColor: '#fff', border: '1px solid rgba(188,156,34,0.3)',
-    color: '#584910', padding: '0 1.2rem', borderRadius: '0px',
-    cursor: 'pointer', fontSize: '0.85rem', fontWeight: '600',
-    display: 'flex', alignItems: 'center', gap: '0.6rem', height: '34px',
-    transition: 'all 0.3s ease'
-  },
-  dateBox: { padding: '0 1.2rem', backgroundColor: 'rgba(188,156,34,0.1)', border: '1px solid rgba(188,156,34,0.25)', display: 'flex', alignItems: 'center', height: '34px' },
   date: { color: '#584910', fontWeight: '700', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.5px' },
 
   statsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '3rem' },

@@ -110,9 +110,9 @@ const ManageReplyTemplates = () => {
           <h1 style={S.title}>Reply Templates</h1>
           <p style={S.subtitle}>Manage automated email templates for booking status changes and guest replies</p>
         </div>
-        <button onClick={handleSave} style={S.saveBtn}>
-          <Save size={16} style={{ marginRight: '0.5rem' }} />
-          SAVE ALL TEMPLATES
+        <button onClick={handleSave} className="btn-primary admin-page-header__action">
+          <Save size={16} />
+          <span>SAVE ALL TEMPLATES</span>
         </button>
       </div>
 
@@ -143,8 +143,8 @@ const ManageReplyTemplates = () => {
                     <div style={S.cardDesc}>{card.desc}</div>
                   </div>
                 </div>
-                <button onClick={() => renderPreview(card)} style={{ ...S.previewBtn, color: card.color, borderColor: card.border }}>
-                  <Eye size={14} /> Preview
+                <button onClick={() => renderPreview(card)} className="admin-template-preview-btn">
+                  <Eye size={14} /> <span>Preview</span>
                 </button>
               </div>
 
@@ -189,9 +189,9 @@ const ManageReplyTemplates = () => {
 
       {/* Bottom Save */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '2rem' }}>
-        <button onClick={handleSave} style={S.saveBtn}>
-          <Save size={16} style={{ marginRight: '0.5rem' }} />
-          SAVE ALL TEMPLATES
+        <button onClick={handleSave} className="btn-primary admin-page-header__action">
+          <Save size={16} />
+          <span>SAVE ALL TEMPLATES</span>
         </button>
       </div>
 
@@ -232,7 +232,6 @@ const S = {
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' },
   title: { fontSize: '1.4rem', fontFamily: 'var(--font-heading)', color: '#584910', margin: 0, fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px' },
   subtitle: { color: '#7a6535', fontSize: '0.82rem', marginTop: '0.4rem' },
-  saveBtn: { display: 'flex', alignItems: 'center', backgroundColor: '#bc9c22', color: '#fff', border: 'none', padding: '0 2rem', height: '42px', fontWeight: 700, cursor: 'pointer', borderRadius: '4px', fontSize: '0.8rem', letterSpacing: '1px', flexShrink: 0 },
   infoBanner: { display: 'flex', gap: '0.75rem', alignItems: 'flex-start', backgroundColor: 'rgba(188,156,34,0.08)', border: '1px solid rgba(188,156,34,0.25)', borderRadius: '8px', padding: '1rem 1.25rem', marginBottom: '2rem', fontSize: '0.85rem', color: '#584910', lineHeight: 1.6 },
   code: { backgroundColor: 'rgba(88,73,16,0.1)', padding: '0.1rem 0.4rem', borderRadius: '3px', fontFamily: 'monospace', fontSize: '0.82rem' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(500px, 1fr))', gap: '1.5rem' },
@@ -241,7 +240,6 @@ const S = {
   iconBox: { width: '36px', height: '36px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   cardTitle: { fontWeight: '800', fontSize: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.05em' },
   cardDesc: { fontSize: '0.75rem', color: '#7a6535', marginTop: '0.2rem' },
-  previewBtn: { display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', background: 'transparent', border: '1px solid', borderRadius: '4px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600, flexShrink: 0 },
   cardBody: { padding: '1.5rem' },
   placeholders: { display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.2rem' },
   pill: { fontSize: '0.72rem', backgroundColor: 'rgba(88,73,16,0.07)', color: '#584910', padding: '0.2rem 0.6rem', borderRadius: '20px', fontFamily: 'monospace', border: '1px solid rgba(88,73,16,0.12)' },

@@ -1,5 +1,12 @@
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 
+export function clearAdminAuthentication() {
+  localStorage.removeItem('adminToken');
+  localStorage.removeItem('isAdminAuthenticated');
+  sessionStorage.removeItem('isAdminAuthenticated');
+  localStorage.removeItem('adminLastActivityAt');
+}
+
 export async function apiRequest(path, options = {}) {
   const headers = { ...options.headers };
   const token = localStorage.getItem('adminToken');
@@ -14,7 +21,9 @@ export async function apiRequest(path, options = {}) {
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.error || data.message || `Request failed (${response.status}).`);
+    const error = new Error(data.error || data.message || `Request failed (${response.status}).`);
+    error.status = response.status;
+    throw error;
   }
 
   return data;

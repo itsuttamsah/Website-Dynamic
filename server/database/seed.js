@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../src/config/loadEnv.js';
 import pool from '../src/config/database.js';
 
 const initialContent = {

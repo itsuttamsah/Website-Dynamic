@@ -7,14 +7,6 @@ const S = {
   header: { marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(88,73,16,0.1)', paddingBottom: '1.5rem' },
   title: { fontSize: '2.2rem', fontFamily: 'var(--font-heading)', color: '#584910', margin: 0 },
   subtitle: { color: '#7a6535', fontSize: '0.9rem', marginTop: '0.4rem' },
-  addBtn: {
-    backgroundColor: '#bc9c22', border: 'none',
-    color: '#FFF', padding: '0 2rem', borderRadius: '4px',
-    cursor: 'pointer', fontWeight: '600', fontSize: '0.9rem',
-    whiteSpace: 'nowrap', flexShrink: 0,
-    height: '34px',
-    display: 'flex', alignItems: 'center', justifyContent: 'center'
-  },
   
   card: { backgroundColor: '#FFF', borderRadius: '8px', border: '1px solid rgba(188,156,34,0.15)', overflow: 'hidden', marginBottom: '3rem', boxShadow: '0 2px 12px rgba(88,73,16,0.04)' },
   cardHeader: { padding: '1.2rem 2rem', backgroundColor: '#fdfbf2', borderBottom: '1px solid rgba(188,156,34,0.1)' },
@@ -174,13 +166,14 @@ const ManageVideos = () => {
 
   return (
     <div className="admin-root" style={{ maxWidth: '1400px', margin: '0 auto' }}>
-      <div style={S.header}>
+      <div className="admin-page-header" style={S.header}>
         <div>
           <h1 style={S.title}>Video Tour Management</h1>
           <p style={S.subtitle}>Configure virtual tours and cinematic property experiences</p>
         </div>
-        <button onClick={() => handleOpenModal()} style={S.addBtn}>
-          <Plus size={18} /> Add New Video
+        <button onClick={() => handleOpenModal()} className="admin-page-header__action btn-primary">
+          <Plus size={18} />
+          <span>Add New Video</span>
         </button>
       </div>
 

@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './config/loadEnv.js';
 import app from './app.js';
 import pool from './config/database.js';
 import { ensureBootstrapAdmin } from './services/authService.js';

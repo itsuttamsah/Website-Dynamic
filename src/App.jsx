@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Outlet, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -50,76 +50,209 @@ import ManageFooter from './admin/ManageFooter';
 import ManageReplyTemplates from './admin/ManageReplyTemplates';
 import Login from './admin/Login';
 
-import { useHotel } from './context/HotelContext';
+import { apiRequest, clearAdminAuthentication } from './services/apiClient';
 
 import PromoBanner from './components/PromoBanner';
 import NoticeBanner from './components/NoticeBanner';
 
 
-// Security Handler for Session Timeout
+const ADMIN_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+const ADMIN_HEARTBEAT_INTERVAL_MS = 15 * 1000;
+const ADMIN_ACTIVITY_STORAGE_KEY = 'adminLastActivityAt';
+
 const SecurityHandler = () => {
-  const { adminSettings } = useHotel();
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     if (!location.pathname.startsWith('/admin') || location.pathname === '/admin/login') return;
+    if (!localStorage.getItem('adminToken')) return;
+    if (!localStorage.getItem(ADMIN_ACTIVITY_STORAGE_KEY)) {
+      localStorage.setItem(ADMIN_ACTIVITY_STORAGE_KEY, String(Date.now()));
+    }
 
-    const timeoutMins = parseInt(adminSettings.sessionTimeout) || 60;
-    const timeoutMs = timeoutMins * 60 * 1000;
     let timeoutTimer;
+    let logoutStarted = false;
 
-    const performLogout = () => {
-      sessionStorage.removeItem('isAdminAuthenticated');
-      localStorage.removeItem('isAdminAuthenticated'); // Clear both just in case
-      navigate('/admin/login', { state: { message: 'Session expired due to inactivity.' } });
+    const getLastActivity = () => {
+      const timestamp = Number(localStorage.getItem(ADMIN_ACTIVITY_STORAGE_KEY));
+      return Number.isFinite(timestamp) && timestamp > 0 ? timestamp : Date.now();
     };
 
-    const resetTimer = () => {
+    const endSession = (message) => {
+      if (logoutStarted) return;
+      logoutStarted = true;
+      apiRequest('/admin/logout', { method: 'POST' }).catch((error) => {
+        if (error.status !== 401) console.error('Could not revoke the admin session:', error);
+      });
+      clearAdminAuthentication();
+      navigate('/admin/login', { state: { message } });
+    };
+
+    const scheduleLogout = () => {
       if (timeoutTimer) clearTimeout(timeoutTimer);
-      timeoutTimer = setTimeout(performLogout, timeoutMs);
+      const elapsed = Math.max(0, Date.now() - getLastActivity());
+      const remaining = ADMIN_IDLE_TIMEOUT_MS - elapsed;
+      if (remaining <= 0) {
+        endSession('Session expired due to inactivity.');
+      } else {
+        timeoutTimer = setTimeout(
+          () => endSession('Session expired due to inactivity.'),
+          remaining,
+        );
+      }
     };
 
-    // Events to track activity
-    const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart'];
-    events.forEach(name => document.addEventListener(name, resetTimer));
-    
-    resetTimer(); // Initialize
+    const recordActivity = () => {
+      const now = Date.now();
+      if (now - getLastActivity() >= 1000) {
+        localStorage.setItem(ADMIN_ACTIVITY_STORAGE_KEY, String(now));
+      }
+      scheduleLogout();
+    };
+
+    const syncActivity = (event) => {
+      if (event.key === ADMIN_ACTIVITY_STORAGE_KEY) scheduleLogout();
+    };
+
+    const sendHeartbeat = async () => {
+      try {
+        await apiRequest('/admin/session/heartbeat', {
+          method: 'POST',
+          body: JSON.stringify({
+            active: Date.now() - getLastActivity() < ADMIN_IDLE_TIMEOUT_MS,
+          }),
+        });
+      } catch (error) {
+        if (error.status === 401) {
+          endSession('Your administrator session has expired. Please sign in again.');
+        } else {
+          console.error('Could not check the admin session:', error);
+        }
+      }
+    };
+
+    const events = ['pointerdown', 'mousemove', 'keydown', 'scroll', 'touchstart'];
+    events.forEach(name => document.addEventListener(name, recordActivity, { passive: true }));
+    window.addEventListener('storage', syncActivity);
+    document.addEventListener('visibilitychange', sendHeartbeat);
+
+    scheduleLogout();
+    sendHeartbeat();
+    const heartbeatTimer = setInterval(sendHeartbeat, ADMIN_HEARTBEAT_INTERVAL_MS);
 
     return () => {
       if (timeoutTimer) clearTimeout(timeoutTimer);
-      events.forEach(name => document.removeEventListener(name, resetTimer));
+      clearInterval(heartbeatTimer);
+      events.forEach(name => document.removeEventListener(name, recordActivity));
+      window.removeEventListener('storage', syncActivity);
+      document.removeEventListener('visibilitychange', sendHeartbeat);
     };
-  }, [adminSettings.sessionTimeout, location.pathname, navigate]);
+  }, [location.pathname, navigate]);
 
   return null;
 };
 
-// Protected Route Component
-const ProtectedRoute = ({ children }) => {
-  const isAuthenticated = sessionStorage.getItem('isAdminAuthenticated') === 'true' || 
-                          localStorage.getItem('isAdminAuthenticated') === 'true';
+const ProtectedRoute = () => {
   const location = useLocation();
+  const token = localStorage.getItem('adminToken');
+  const [verification, setVerification] = useState({
+    token: null,
+    status: 'checking',
+    message: '',
+  });
 
-  if (!isAuthenticated) {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
+  useEffect(() => {
+    let mounted = true;
+
+    if (!token) {
+      clearAdminAuthentication();
+      return () => {
+        mounted = false;
+      };
+    }
+
+    apiRequest('/admin/session/heartbeat', {
+      method: 'POST',
+      body: JSON.stringify({ active: true }),
+    })
+      .then(() => {
+        if (mounted) setVerification({ token, status: 'authenticated', message: '' });
+      })
+      .catch((error) => {
+        if (!mounted) return;
+        if (error.status === 401) {
+          clearAdminAuthentication();
+          setVerification({
+            token,
+            status: 'unauthenticated',
+            message: 'Your administrator session has expired. Please sign in again.',
+          });
+        } else {
+          setVerification({
+            token,
+            status: 'error',
+            message: 'Could not verify your administrator session. Check your connection and retry.',
+          });
+        }
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, [token]);
+
+  const currentVerification = !token
+    ? { status: 'unauthenticated', message: '' }
+    : verification.token === token
+      ? verification
+      : { status: 'checking', message: '' };
+
+  if (currentVerification.status === 'checking') {
+    return <div role="status" style={{ padding: 32, textAlign: 'center' }}>Verifying administrator session…</div>;
+  }
+  if (currentVerification.status === 'error') {
+    return (
+      <div role="alert" style={{ padding: 32, textAlign: 'center' }}>
+        {currentVerification.message}{' '}
+        <button type="button" onClick={() => window.location.reload()}>Retry</button>
+      </div>
+    );
+  }
+  if (currentVerification.status === 'unauthenticated') {
+    return (
+      <Navigate
+        to="/admin/login"
+        state={{ from: location, message: currentVerification.message || undefined }}
+        replace
+      />
+    );
   }
 
-  return children;
+  return <Outlet />;
 };
 
 const AppContent = () => {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
-  const [reloadRedirectKey] = useState(() => {
-    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-    return navigationType === 'reload' && !isAdmin && location.pathname !== '/'
-      ? location.key
+  const [reloadRedirect] = useState(() => {
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type
+      ?? (performance.navigation?.type === 1 ? 'reload' : null);
+    if (navigationType !== 'reload') return null;
+
+    if (isAdmin) {
+      return location.pathname !== '/admin/login'
+        ? { key: location.key, path: '/admin', state: { collapseMenuGroups: true } }
+        : null;
+    }
+
+    return location.pathname !== '/'
+      ? { key: location.key, path: '/', state: null }
       : null;
   });
 
-  if (reloadRedirectKey !== null && location.key === reloadRedirectKey) {
-    return <Navigate to="/" replace />;
+  if (reloadRedirect && location.key === reloadRedirect.key) {
+    return <Navigate to={reloadRedirect.path} replace state={reloadRedirect.state} />;
   }
 
   return (
@@ -148,45 +281,46 @@ const AppContent = () => {
           <Route path="/terms" element={<LegalPage />} />
 
           {/* Admin Routes (Protected) */}
-          <Route path="/admin" element={<ProtectedRoute><AdminLayout><Dashboard /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/home-section" element={<ProtectedRoute><AdminLayout><HomeSection /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/rooms" element={<ProtectedRoute><AdminLayout><ManageRooms /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/rooms/add" element={<ProtectedRoute><AdminLayout><RoomEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/rooms/edit/:slug" element={<ProtectedRoute><AdminLayout><RoomEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/dining" element={<ProtectedRoute><AdminLayout><ManageDining /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/dining/add" element={<ProtectedRoute><AdminLayout><DiningEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/dining/edit/:slug" element={<ProtectedRoute><AdminLayout><DiningEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/bookings" element={<ProtectedRoute><AdminLayout><ManageBookings /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/messages" element={<ProtectedRoute><AdminLayout><ManageMessages /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/messages/reply/:id" element={<ProtectedRoute><AdminLayout><MessageReply /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/events" element={<ProtectedRoute><AdminLayout><ManageEvents /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/events/add" element={<ProtectedRoute><AdminLayout><EventEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/events/edit/:slug" element={<ProtectedRoute><AdminLayout><EventEditor /></AdminLayout></ProtectedRoute>} />
-          
-          <Route path="/admin/gallery" element={<ProtectedRoute><AdminLayout><ManageGallery /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/gallery/album/:albumName" element={<ProtectedRoute><AdminLayout><AlbumEditor /></AdminLayout></ProtectedRoute>} />
-          
-          <Route path="/admin/videos" element={<ProtectedRoute><AdminLayout><ManageVideos /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/slider" element={<ProtectedRoute><AdminLayout><ManageSlider /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/slider/add" element={<ProtectedRoute><AdminLayout><SliderEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/slider/edit/:id" element={<ProtectedRoute><AdminLayout><SliderEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/banner" element={<ProtectedRoute><AdminLayout><ManageBanner /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/banner/add" element={<ProtectedRoute><AdminLayout><BannerEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/banner/edit/:id" element={<ProtectedRoute><AdminLayout><BannerEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/notice" element={<ProtectedRoute><AdminLayout><ManageNotices /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/notice/add" element={<ProtectedRoute><AdminLayout><NoticeEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/notice/edit/:id" element={<ProtectedRoute><AdminLayout><NoticeEditor /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/social" element={<ProtectedRoute><AdminLayout><ManageSocial /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/setup/header" element={<ProtectedRoute><AdminLayout><ManageHeader /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/setup/menu" element={<ProtectedRoute><AdminLayout><ManageMenu /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/setup/location" element={<ProtectedRoute><AdminLayout><ManageLocation /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/setup/email" element={<ProtectedRoute><AdminLayout><EmailSetup /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/footer" element={<ProtectedRoute><AdminLayout><ManageFooter /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/system/company" element={<ProtectedRoute><AdminLayout><ManageCompany /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/system/security" element={<ProtectedRoute><AdminLayout><ManageSecurity /></AdminLayout></ProtectedRoute>} />
-          <Route path="/admin/communication/reply-templates" element={<ProtectedRoute><AdminLayout><ManageReplyTemplates /></AdminLayout></ProtectedRoute>} />
-
-          <Route path="/admin/settings" element={<ProtectedRoute><AdminLayout><SiteSettings /></AdminLayout></ProtectedRoute>} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="home-section" element={<HomeSection />} />
+              <Route path="rooms" element={<ManageRooms />} />
+              <Route path="rooms/add" element={<RoomEditor />} />
+              <Route path="rooms/edit/:slug" element={<RoomEditor />} />
+              <Route path="dining" element={<ManageDining />} />
+              <Route path="dining/add" element={<DiningEditor />} />
+              <Route path="dining/edit/:slug" element={<DiningEditor />} />
+              <Route path="bookings" element={<ManageBookings />} />
+              <Route path="messages" element={<ManageMessages />} />
+              <Route path="messages/reply/:id" element={<MessageReply />} />
+              <Route path="events" element={<ManageEvents />} />
+              <Route path="events/add" element={<EventEditor />} />
+              <Route path="events/edit/:slug" element={<EventEditor />} />
+              <Route path="gallery" element={<ManageGallery />} />
+              <Route path="gallery/album/:albumName" element={<AlbumEditor />} />
+              <Route path="videos" element={<ManageVideos />} />
+              <Route path="slider" element={<ManageSlider />} />
+              <Route path="slider/add" element={<SliderEditor />} />
+              <Route path="slider/edit/:id" element={<SliderEditor />} />
+              <Route path="banner" element={<ManageBanner />} />
+              <Route path="banner/add" element={<BannerEditor />} />
+              <Route path="banner/edit/:id" element={<BannerEditor />} />
+              <Route path="notice" element={<ManageNotices />} />
+              <Route path="notice/add" element={<NoticeEditor />} />
+              <Route path="notice/edit/:id" element={<NoticeEditor />} />
+              <Route path="social" element={<ManageSocial />} />
+              <Route path="setup/header" element={<ManageHeader />} />
+              <Route path="setup/menu" element={<ManageMenu />} />
+              <Route path="setup/location" element={<ManageLocation />} />
+              <Route path="setup/email" element={<EmailSetup />} />
+              <Route path="footer" element={<ManageFooter />} />
+              <Route path="system/company" element={<ManageCompany />} />
+              <Route path="system/security" element={<ManageSecurity />} />
+              <Route path="communication/reply-templates" element={<ManageReplyTemplates />} />
+              <Route path="settings" element={<SiteSettings />} />
+            </Route>
+          </Route>
           <Route path="/admin/login" element={<Login />} />
         </Routes>
       </main>

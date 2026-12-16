@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Bed, Utensils, Calendar, Image, Settings,
   LogOut, User, Menu, BookOpen, MessageSquare, Database,
@@ -7,9 +7,10 @@ import {
   Building, Lock, ChevronDown, Shield, CheckCircle, MapPin, Search
 } from 'lucide-react';
 import { useHotel } from '../context/HotelContext';
+import { apiRequest, clearAdminAuthentication } from '../services/apiClient';
 import './admin.css';
 
-const AdminLayout = ({ children }) => {
+const AdminLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
@@ -19,12 +20,14 @@ const AdminLayout = ({ children }) => {
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const {
     unreadMessagesCount = 0, pendingBookingsCount = 0, notification, notify,
-    companyDetails, headerSettings, adminUser, saveAllSettings
+    companyDetails, adminUser, saveAllSettings
   } = useHotel();
 
 
   const totalNotifications = unreadMessagesCount + pendingBookingsCount;
-  const [expandedGroups, setExpandedGroups] = useState(['Core Information']);
+  const [expandedGroups, setExpandedGroups] = useState(() =>
+    location.state?.collapseMenuGroups ? [] : ['Core Information']
+  );
   const [searchTerm, setSearchTerm] = useState('');
   const [adminAvatar, setAdminAvatar] = useState(() => localStorage.getItem('adminAvatar') || null);
   const avatarInputRef = useRef(null);
@@ -120,25 +123,6 @@ const AdminLayout = ({ children }) => {
     return false;
   });
 
-  // Auto-expand groups when searching
-  React.useEffect(() => {
-    if (searchTerm !== '') {
-      const groupsToExpand = menuGroups
-        .filter(group =>
-          group.type === 'group' &&
-          group.items.some(item => item.name.toLowerCase().includes(searchTerm.toLowerCase()))
-        )
-        .map(group => group.name);
-
-      if (groupsToExpand.length > 0) {
-        setExpandedGroups(prev => {
-          const newGroups = [...new Set([...prev, ...groupsToExpand])];
-          return newGroups.length === prev.length ? prev : newGroups;
-        });
-      }
-    }
-  }, [searchTerm]);
-
   const sidebarWidth = isMinimized ? '80px' : '250px';
 
   return (
@@ -165,34 +149,55 @@ const AdminLayout = ({ children }) => {
         transform: isMobile ? (isMobileOpen ? 'translateX(0)' : 'translateX(-100%)') : 'translateX(0)',
         visibility: isMobile ? (isMobileOpen ? 'visible' : 'hidden') : 'visible'
       }}>
-        <div style={styles.sidebarHeader}>
-          {headerSettings?.logoImage ? (
-            <img
-              src={headerSettings.logoImage}
-              alt={companyDetails?.displayName || 'Hotel logo'}
-              style={{ width: isMinimized ? '35px' : '85%', height: 'auto', maxHeight: '55px', objectFit: 'contain' }}
-            />
-          ) : isMinimized ? (
-            <Building size={28} aria-label="Hotel administration" />
-          ) : (
-            <span style={{ fontWeight: 700, textAlign: 'center' }}>
-              {headerSettings?.logoText || companyDetails?.displayName || 'Hotel Admin'}
-            </span>
-          )}
-        </div>
+        <Link
+          to="/admin"
+          className="admin-sidebar__brand"
+          style={styles.sidebarHeader}
+          aria-label="Go to admin dashboard"
+          title="Admin Dashboard"
+        >
+          <img
+            src={isMinimized ? '/assets/company_logo_small.png' : '/assets/company_logo.png'}
+            alt="Suhani software company logo"
+            className="admin-sidebar__brand-logo"
+            style={{
+              ...styles.sidebarLogo,
+              width: isMinimized ? '36px' : '90%',
+              maxHeight: isMinimized ? '36px' : '52px'
+            }}
+          />
+        </Link>
 
         <div style={styles.sidebarNavScroll}>
           {!isMinimized && (
-            <div style={styles.searchContainer}>
+            <div className="admin-sidebar-search-wrap">
+              <Search size={16} className="admin-sidebar-search-icon" aria-hidden="true" />
               <input
                 type="text"
-                placeholder="Search"
+                placeholder="Quick search..."
                 className="admin-sidebar-search"
-                style={styles.searchInput}
+                aria-label="Search admin menu"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(event) => {
+                  const search = event.target.value;
+                  setSearchTerm(search);
+                  if (!search) return;
+
+                  const groupsToExpand = menuGroups
+                    .filter(group =>
+                      group.type === 'group' &&
+                      group.items.some(item => item.name.toLowerCase().includes(search.toLowerCase()))
+                    )
+                    .map(group => group.name);
+
+                  if (groupsToExpand.length > 0) {
+                    setExpandedGroups(prev => {
+                      const expanded = [...new Set([...prev, ...groupsToExpand])];
+                      return expanded.length === prev.length ? prev : expanded;
+                    });
+                  }
+                }}
               />
-              <Search size={18} style={styles.searchIcon} />
             </div>
           )}
           <nav style={{ ...styles.nav, alignItems: isMinimized ? 'center' : 'stretch' }}>
@@ -226,6 +231,7 @@ const AdminLayout = ({ children }) => {
                 <div key={index} style={styles.groupWrapper}>
                   <button
                     onClick={() => toggleGroup(group.name)}
+                    aria-expanded={isExpanded}
                     className={`admin-nav-item admin-nav-group${hasActiveChild ? ' is-active' : ''}`}
                     style={{
                       ...styles.navItem,
@@ -295,6 +301,11 @@ const AdminLayout = ({ children }) => {
         <header className="admin-topbar" style={styles.topBar}>
           <div className="admin-topbar-left" style={styles.topBarLeft}>
             <button
+              type="button"
+              aria-label={isMobile
+                ? (isMobileOpen ? 'Close sidebar' : 'Open sidebar')
+                : (isMinimized ? 'Expand sidebar' : 'Collapse sidebar')}
+              aria-expanded={isMobile ? isMobileOpen : !isMinimized}
               onClick={() => {
                 if (isMobile) {
                   setIsMobileOpen(!isMobileOpen);
@@ -590,7 +601,10 @@ const AdminLayout = ({ children }) => {
                 <button
                   onClick={() => {
                     setIsUserPanelOpen(false);
-                    localStorage.removeItem('isAdminAuthenticated');
+                    apiRequest('/admin/logout', { method: 'POST' }).catch((error) => {
+                      if (error.status !== 401) console.error('Could not revoke the admin session:', error);
+                    });
+                    clearAdminAuthentication();
                     navigate('/admin/login');
                   }}
                   style={{
@@ -632,7 +646,7 @@ const AdminLayout = ({ children }) => {
         {/* This area now scrolls independently */}
         <main className="admin-scroll-area" style={styles.scrollableContent}>
           <div className="admin-content" style={styles.contentPadding}>
-            {children}
+            <Outlet />
           </div>
         </main>
 
@@ -687,13 +701,13 @@ const styles = {
     overflow: 'hidden',
   },
   sidebarHeader: {
-    height: '80px',
+    height: '56px',
     flexShrink: 0,
     borderBottom: '1px solid rgba(188,156,34,0.15)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '1rem 1.5rem',
+    padding: '0 1rem',
     backgroundColor: 'rgba(0,0,0,0.2)',
   },
   sidebarLogo: {
@@ -706,27 +720,6 @@ const styles = {
     flex: 1,
     overflowY: 'auto',
     overflowX: 'hidden',
-  },
-  searchContainer: {
-    padding: '1.5rem',
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
-  },
-  searchInput: {
-    width: '100%',
-    backgroundColor: '#3d3d3d',
-    border: '1px solid rgba(255,255,255,0.1)',
-    borderRadius: '4px',
-    padding: '0.6rem 2.8rem 0.6rem 1rem',
-    color: '#fff',
-    fontSize: '0.85rem',
-    outline: 'none',
-  },
-  searchIcon: {
-    position: 'absolute',
-    right: '2.5rem',
-    color: 'rgba(255,255,255,0.5)',
   },
   nav: {
     padding: '0.5rem 0',
@@ -815,7 +808,7 @@ const styles = {
     transition: 'margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
   },
   topBar: {
-    height: '80px',
+    height: '56px',
     flexShrink: 0,
     padding: '0 1.5rem',
     display: 'flex',

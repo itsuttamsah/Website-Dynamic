@@ -18,13 +18,14 @@ const ManageSlider = () => {
 
   return (
     <div style={S.container}>
-      <div style={S.header}>
+      <div className="admin-page-header" style={S.header}>
         <div>
           <h1 style={S.title}>Homepage Hero Slider</h1>
           <p style={S.subtitle}>Manage the cinematic background sequences and messaging for the main page</p>
         </div>
-        <button onClick={handleAdd} style={S.addBtn}>
-          <Plus size={16} style={{ marginRight: '8px' }} /> Add New Slide
+        <button onClick={handleAdd} className="admin-page-header__action btn-primary">
+          <Plus size={16} />
+          <span>Add New Slide</span>
         </button>
       </div>
 
@@ -108,7 +109,6 @@ const S = {
   header: { marginBottom: '2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(188,156,34,0.1)', paddingBottom: '1.5rem' },
   title: { fontSize: '1.4rem', fontFamily: 'var(--font-heading)', color: '#584910', margin: 0, fontWeight: '800', textTransform: 'uppercase', letterSpacing: '1px' },
   subtitle: { color: '#7a6535', fontSize: '0.82rem', marginTop: '0.4rem' },
-  addBtn: { backgroundColor: '#bc9c22', color: '#fff', border: 'none', padding: '0 1.5rem', height: '34px', borderRadius: '0px', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: '2.5rem' },
   slideImg: { height: '220px', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative' },
   statusBadge: { position: 'absolute', top: '15px', left: '15px', padding: '4px 12px', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.4rem', backdropFilter: 'blur(8px)' },

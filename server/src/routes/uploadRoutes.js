@@ -7,7 +7,8 @@ import auth from '../middleware/auth.js';
 
 const router = express.Router();
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-const uploadsPath = path.resolve(currentDirectory, '..', '..', 'uploads');
+const serverRoot = path.resolve(currentDirectory, '..', '..');
+const uploadsPath = path.resolve(serverRoot, process.env.UPLOADS_DIR || 'uploads');
 fs.mkdirSync(uploadsPath, { recursive: true });
 
 const storage = multer.diskStorage({

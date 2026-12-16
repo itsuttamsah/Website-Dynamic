@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { useHotel } from '../context/HotelContext';
@@ -9,6 +9,8 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileActiveDropdown, setMobileActiveDropdown] = useState(null);
+  const mobileToggleRef = useRef(null);
+  const mobileMenuRef = useRef(null);
   const location = useLocation();
   const { rooms, dining, events, openBookingModal, headerSettings, menuLinks } = useHotel();
 
@@ -19,6 +21,7 @@ const Navbar = () => {
     const handleResize = () => {
       if (window.innerWidth > 1200) {
         setIsMobileMenuOpen(false);
+        setMobileActiveDropdown(null);
       }
     };
     window.addEventListener('scroll', handleScroll);
@@ -28,6 +31,53 @@ const Navbar = () => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const getFocusableItems = () => Array.from(
+      mobileMenuRef.current?.querySelectorAll('a[href], button:not([disabled])') || [],
+    ).filter((item) => item.getClientRects().length > 0);
+
+    getFocusableItems()[0]?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        setMobileActiveDropdown(null);
+        mobileToggleRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusableItems = getFocusableItems();
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+      if (!firstItem || !lastItem) return;
+
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setMobileActiveDropdown(null);
+  };
 
   const roomList = Object.keys(rooms).map(slug => ({ name: rooms[slug].title, path: `/rooms/${slug}` }));
   const diningList = Object.keys(dining).map(slug => ({ name: dining[slug].title, path: `/dining/${slug}` }));
@@ -56,11 +106,11 @@ const Navbar = () => {
       position: headerSettings.stickyHeader ? 'fixed' : 'relative',
       backgroundColor: isScrolled || !headerSettings.stickyHeader ? 'rgba(10, 10, 10, 0.98)' : 'transparent',
     }}>
-      <div style={{
+      <div className="navbar-main-bar" style={{
         ...styles.mainBar,
         borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(255, 255, 255, 0.1)',
       }}>
-        <div className="container" style={styles.mainContainer}>
+        <div className="container navbar-main-container" style={styles.mainContainer}>
           <Link to="/" className="logo">
             {headerSettings.logoImage || headerSettings.logoWhiteImage ? (
               <>
@@ -78,14 +128,14 @@ const Navbar = () => {
                   <img 
                     src={isScrolled && headerSettings.logoMobileWhiteImage ? headerSettings.logoMobileWhiteImage : (headerSettings.logoMobileImage || headerSettings.logoMobileWhiteImage)} 
                     alt={headerSettings.logoText} 
-                    className="logo-mobile" 
-                    style={{ height: '75px', width: 'auto' }} 
+                            className="logo-mobile navbar-logo-image"
+                    style={{ height: '75px', width: 'auto' }}
                   />
                 )}
                 <img 
                   src={isScrolled && headerSettings.logoWhiteImage ? headerSettings.logoWhiteImage : (headerSettings.logoImage || headerSettings.logoWhiteImage)} 
                   alt={headerSettings.logoText} 
-                  className="logo-desktop"
+                  className="logo-desktop navbar-logo-image"
                   style={{ height: '75px', width: 'auto' }} 
                 />
               </>
@@ -127,72 +177,101 @@ const Navbar = () => {
             <button onClick={() => openBookingModal('room')} className="btn btn-primary" style={styles.bookBtn}>BOOK NOW</button>
           </div>
 
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="mobile-toggle">
-            {isMobileMenuOpen ? <X size={32} /> : <Menu size={32} />}
+          <button
+            ref={mobileToggleRef}
+            type="button"
+            onClick={() => {
+              if (isMobileMenuOpen) closeMobileMenu();
+              else setIsMobileMenuOpen(true);
+            }}
+            className="mobile-toggle"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {isMobileMenuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="mobile-overlay">
-          {navLinks.map((link) => (
-            <div key={link.name} style={{ textAlign: 'center', width: '100%' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                <Link 
-                  to={link.path} 
-                  onClick={() => setIsMobileMenuOpen(false)} 
-                  className="mobile-nav-link"
-                >
-                  {link.displayName}
-                </Link>
-                {link.dropdown && (
-                  <button 
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setMobileActiveDropdown(mobileActiveDropdown === link.name ? null : link.name);
-                    }}
-                    style={{ 
-                      background: 'none', 
-                      border: 'none', 
-                      color: 'var(--color-text)',
-                      padding: '0.5rem',
-                      display: 'flex',
-                      alignItems: 'center'
-                    }}
-                  >
-                    <ChevronDown 
-                      size={24} 
-                      style={{ 
-                        transform: mobileActiveDropdown === link.name ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transition: 'transform 0.3s ease'
-                      }} 
-                    />
-                  </button>
-                )}
-              </div>
-              
-              {link.dropdown && mobileActiveDropdown === link.name && (
-                <div className="mobile-submenu" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem', marginBottom: '1rem' }}>
-                  {link.dropdown.map((sub) => (
-                    <Link 
-                      key={sub.path} 
-                      to={sub.path} 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      style={{ 
-                        color: 'rgba(255,255,255,0.7)', 
-                        textDecoration: 'none', 
-                        fontSize: '1.2rem',
-                        fontFamily: 'var(--font-heading)'
-                      }}
+        <div
+          id="mobile-navigation"
+          className="mobile-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeMobileMenu();
+              mobileToggleRef.current?.focus();
+            }
+          }}
+        >
+          <div className="mobile-menu-panel" ref={mobileMenuRef}>
+            {navLinks.map((link, index) => {
+              const submenuId = `mobile-submenu-${index}`;
+              const isSubmenuOpen = mobileActiveDropdown === link.name;
+
+              return (
+                <div key={link.name} className="mobile-nav-item">
+                  <div className="mobile-nav-row">
+                    <Link
+                      to={link.path}
+                      onClick={closeMobileMenu}
+                      className="mobile-nav-link"
+                      aria-current={location.pathname === link.path ? 'page' : undefined}
                     >
-                      {sub.name}
+                      {link.displayName}
                     </Link>
-                  ))}
+                    {link.dropdown && (
+                      <button
+                        type="button"
+                        onClick={() => setMobileActiveDropdown(isSubmenuOpen ? null : link.name)}
+                        className="mobile-submenu-toggle"
+                        aria-label={`${isSubmenuOpen ? 'Hide' : 'Show'} ${link.displayName} submenu`}
+                        aria-expanded={isSubmenuOpen}
+                        aria-controls={submenuId}
+                      >
+                        <ChevronDown
+                          size={20}
+                          aria-hidden="true"
+                          style={{
+                            transform: isSubmenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          }}
+                        />
+                      </button>
+                    )}
+                  </div>
+
+                  {link.dropdown && (
+                    <div id={submenuId} className="mobile-submenu" hidden={!isSubmenuOpen}>
+                      {link.dropdown.map((sub) => (
+                        <Link
+                          key={sub.path}
+                          to={sub.path}
+                          onClick={closeMobileMenu}
+                          className="mobile-submenu-link"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
-          <button onClick={() => { setIsMobileMenuOpen(false); openBookingModal('room'); }} className="btn btn-primary" style={{ marginTop: '2rem', width: '200px' }}>BOOK NOW</button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => {
+                closeMobileMenu();
+                openBookingModal('room');
+              }}
+              className="btn btn-primary mobile-book-btn"
+            >
+              BOOK NOW
+            </button>
+          </div>
         </div>
       )}
       

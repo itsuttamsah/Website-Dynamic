@@ -4,13 +4,19 @@ import { rateLimit } from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import pool from './config/database.js';
 import bookingRoutes from './routes/bookingRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import auth from './middleware/auth.js';
-import { authenticateAdmin, changeAdminPassword } from './services/authService.js';
+import {
+  authenticateAdmin,
+  changeAdminPassword,
+  createAdminSession,
+  revokeAdminSession,
+} from './services/authService.js';
 import { deleteAllDemoData } from './repositories/contentRepository.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +40,7 @@ app.use('/api', rateLimit({
   limit: 100,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
+  skip: (req) => req.path === '/admin/session/heartbeat',
 }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
@@ -51,12 +58,52 @@ adminRoutes.post('/login', (req, res, next) => {
   }
 
   return authenticateAdmin(username, password)
-    .then((admin) => {
+    .then(async (admin) => {
       if (!admin) return res.status(401).json({ success: false, message: 'Invalid credentials.' });
-      const token = jwt.sign({ userId: admin.id, user: admin.username, role: 'admin' }, jwtSecret, { expiresIn: '24h' });
+      const sessionId = await createAdminSession(admin.id);
+      const token = jwt.sign(
+        { userId: admin.id, user: admin.username, role: 'admin' },
+        jwtSecret,
+        { expiresIn: '24h', jwtid: sessionId },
+      );
       return res.json({ success: true, token });
     })
     .catch((error) => next(error));
+});
+adminRoutes.post(
+  '/session/heartbeat',
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 360,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+  }),
+  auth,
+  async (req, res, next) => {
+    if (typeof req.body?.active !== 'boolean') {
+      return res.status(400).json({ error: 'The active session state is required.' });
+    }
+
+    try {
+      if (req.body.active) {
+        await pool.execute(
+          'UPDATE admin_sessions SET last_activity_at = CURRENT_TIMESTAMP(3) WHERE session_id = ? AND revoked_at IS NULL',
+          [req.admin.jti],
+        );
+      }
+      return res.json({ success: true });
+    } catch (error) {
+      return next(error);
+    }
+  },
+);
+adminRoutes.post('/logout', auth, async (req, res, next) => {
+  try {
+    await revokeAdminSession(req.admin.jti, req.admin.userId);
+    return res.status(204).end();
+  } catch (error) {
+    return next(error);
+  }
 });
 adminRoutes.post('/password', auth, async (req, res, next) => {
   const { currentPassword, newPassword } = req.body;

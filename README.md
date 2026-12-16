@@ -35,13 +35,13 @@ server/
 - `sent_emails` stores the email delivery history.
 - `admin_users` stores a salted password hash. The initial account is created from server environment variables only when the table is empty.
 - Guest identity-image data is deliberately not saved in MySQL. Use a separately secured document-storage workflow if the business requires retaining identity documents.
-- Old browser `localStorage` content and the previous PostgreSQL/SQLite data are not imported. New installations start without customer-specific sample content.
+- Existing browser `localStorage` content is not imported. New installations start without customer-specific sample content.
 - The seed command initializes empty room, dining, event, gallery, slider, and video collections. Add each customer's content through the admin area; existing database content is not overwritten by seeding.
 - These blank defaults apply to new installations only. Existing `hotel_website` content is preserved and must be cleared separately if you later decide to remove it.
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 20.19+ or 22.12+
 - npm
 - MySQL 8.0 or newer
 
@@ -90,6 +90,8 @@ npm run db:seed
 
 Migrations are applied once and recorded in `schema_migrations`. Add future schema changes as new, ordered `.sql` files under `server/database/migrations/`; do not edit an already-applied migration. The seed command is safe to rerun and does not replace content that has already been edited.
 
+After deploying an update that adds a migration, run `npm run db:migrate` before starting the updated server. Admin sessions use a 15-minute inactivity timeout; if all admin tabs close, the session expires after 3 minutes without an admin-tab heartbeat.
+
 ### 4. Start the website and API
 
 Open two terminals in the project root:
@@ -120,6 +122,47 @@ The initial admin username and password come from `ADMIN_USER` and `ADMIN_PASS` 
 | `npm run lint:all` | Run both frontend and backend linters |
 
 For production, build the frontend with `npm run build`, configure the backend environment, apply migrations, seed only a new database, and serve the frontend/API behind HTTPS. Keep uploaded files and database backups in persistent storage.
+
+## cPanel deployment: `hotel.uttamsah.com.np`
+
+This deployment runs the Express API and built React site together in one cPanel Node.js application. The domain must have Node.js application support and a MySQL 8 database. Select Node.js 22.12+ (or 20.19+).
+
+**Keep cPanel data separate from local rough data:** create a new, empty cPanel database and use its credentials only. Do not import a local database dump, copy `server/uploads`, or reuse the local `server/.env`. The migrations create tables but do not copy content; `npm run db:seed` adds only empty content collections. Uploaded hotel images will be stored in the new cPanel `UPLOADS_DIR`. Deploy only intentional static application assets, such as required logos—not local hotel uploads or editor data.
+
+1. Point `hotel.uttamsah.com.np` to the cPanel account using the DNS records provided by the host, add it as the Node.js application's domain, and enable AutoSSL/HTTPS.
+2. Deploy the application source to a persistent application directory outside `public_html`, for example `/home/CPANEL_USER/hotel-website`. Build the frontend and install production API dependencies from cPanel Terminal:
+
+   ```sh
+   cd /home/CPANEL_USER/hotel-website
+   npm ci --include=dev
+   VITE_API_URL=/api npm run build
+   npm ci --prefix server --omit=dev
+   ```
+
+3. In **Setup Node.js App**, select the compatible Node version, set the application root to the repository directory, attach `hotel.uttamsah.com.np` at `/`, and set the startup file to `server/src/server.js`. Set the application to production and add these environment variables in cPanel:
+
+   ```text
+   NODE_ENV=production
+   ALLOWED_ORIGINS=https://hotel.uttamsah.com.np
+   BUILD_DIR=dist
+   UPLOADS_DIR=/home/CPANEL_USER/hotel-uploads
+   DB_HOST=<host from cPanel MySQL settings>
+   DB_PORT=3306
+   DB_USER=<prefixed cPanel database user>
+   DB_PASSWORD=<database password>
+   DB_NAME=<prefixed cPanel database name>
+   ADMIN_USER=<initial admin username>
+   ADMIN_PASS=<unique password of at least 12 characters>
+   ADMIN_JWT_SECRET=<long random secret>
+   ```
+
+   Let cPanel provide `PORT`; do not hardcode it. Configure SMTP variables too if the site will send email. Keep these values in cPanel's environment settings or a private, ignored `server/.env` file—never commit or share them.
+
+4. Create the MySQL database and user in cPanel, grant that user access to the database, and run `npm run db:migrate` from the repository root with the database environment available. Run `npm run db:seed` only for a new, empty database; do not seed an existing hotel's database.
+5. Create the upload directory outside the application code (for example `/home/CPANEL_USER/hotel-uploads`) and make it writable by the cPanel account. The API and static upload route both use `UPLOADS_DIR`, so uploads remain available after application restarts and code updates.
+6. Restart the Node.js application and verify the HTTPS site, `/admin/login`, API-backed pages, image upload, and email delivery. Existing admin tokens will require a fresh login after deploying the database-backed session migration.
+
+The existing `vercel.json` is only a static-site rewrite and is not used for this cPanel deployment; the Express application serves the `dist` build and `/api` routes. cPanel's Node.js application manager should supply its Passenger configuration.
 
 ## Development conventions
 
