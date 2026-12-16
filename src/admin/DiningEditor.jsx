@@ -61,13 +61,19 @@ const DiningEditor = () => {
     }
   }, [slug, isEdit, dining]);
 
-  const handleSave = () => {
-    if (isEdit) {
-      updateDining(slug, formData);
-    } else {
-      const newSlug = formData.title.toLowerCase().replace(/\s+/g, '-');
-      addDining(newSlug, formData);
+  const handleSave = async () => {
+    if (isLoading) return;
+    if (!formData.title.trim()) {
+      notify('Restaurant name is required.', 'error');
+      return;
     }
+
+    const newSlug = formData.title.trim().toLowerCase().replace(/\s+/g, '-');
+    const saved = isEdit
+      ? await updateDining(slug, formData)
+      : await addDining(newSlug, formData);
+    if (!saved) return;
+
     notify(`Restaurant ${isEdit ? 'updated' : 'added'} successfully!`);
     navigate('/admin/dining');
   };

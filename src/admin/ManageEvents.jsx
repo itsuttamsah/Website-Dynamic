@@ -59,8 +59,10 @@ const ManageEvents = () => {
     setDeleteTitle(title);
   };
 
-  const confirmDelete = () => {
-    deleteEvent(deleteSlug);
+  const confirmDelete = async () => {
+    if (!deleteSlug) return;
+    const deleted = await deleteEvent(deleteSlug);
+    if (!deleted) return;
     notify(`Event category "${deleteTitle}" deleted successfully.`);
     setDeleteSlug(null);
   };

@@ -533,20 +533,89 @@ export const HotelProvider = ({ children }) => {
   const [settingsLoaded, setSettingsLoaded] = useState(false);
 
 
-  // ROOM ACTIONS
-  const updateRoom = (slug, data) => setRooms(prev => ({ ...prev, [slug]: { ...prev[slug], ...data } }));
-  const addRoom = (slug, data) => setRooms(prev => ({ ...prev, [slug]: data }));
-  const deleteRoom = (slug) => { const n = { ...rooms }; delete n[slug]; setRooms(n); };
+  const persistCollectionItem = async (method, collection, slug, record) => {
+    const labels = { rooms: 'Room', dining: 'Restaurant', events: 'Event' };
+    const actions = { POST: 'created', PUT: 'updated', DELETE: 'deleted' };
+    const basePath = `/content/${collection}`;
+    const url = method === 'POST'
+      ? basePath
+      : `${basePath}/${encodeURIComponent(slug)}`;
+    const body = method === 'POST'
+      ? JSON.stringify({ slug, record })
+      : method === 'DELETE' ? undefined : JSON.stringify(record);
 
-  // DINING ACTIONS
-  const updateDining = (slug, data) => setDining(prev => ({ ...prev, [slug]: { ...prev[slug], ...data } }));
-  const addDining = (slug, data) => setDining(prev => ({ ...prev, [slug]: data }));
-  const deleteDining = (slug) => { const n = { ...dining }; delete n[slug]; setDining(n); };
-  
-  // EVENT ACTIONS
-  const updateEvent = (slug, data) => setEvents(prev => ({ ...prev, [slug]: { ...prev[slug], ...data } }));
-  const addEvent = (slug, data) => setEvents(prev => ({ ...prev, [slug]: data }));
-  const deleteEvent = (slug) => { const n = { ...events }; delete n[slug]; setEvents(n); };
+    try {
+      await apiRequest(url, { method, body });
+      return true;
+    } catch (error) {
+      notify(`${labels[collection]} could not be ${actions[method]}: ${error.message}`, 'error');
+      return false;
+    }
+  };
+
+  // Room, dining and event records are persisted to their own MySQL tables.
+  const addRoom = async (slug, data) => {
+    if (!await persistCollectionItem('POST', 'rooms', slug, data)) return false;
+    setRooms((previous) => ({ ...previous, [slug]: data }));
+    return true;
+  };
+  const updateRoom = async (slug, data) => {
+    const updated = { ...rooms[slug], ...data };
+    if (!await persistCollectionItem('PUT', 'rooms', slug, updated)) return false;
+    setRooms((previous) => ({ ...previous, [slug]: updated }));
+    return true;
+  };
+  const deleteRoom = async (slug) => {
+    if (!await persistCollectionItem('DELETE', 'rooms', slug)) return false;
+    setRooms((previous) => {
+      const next = { ...previous };
+      delete next[slug];
+      return next;
+    });
+    return true;
+  };
+
+  const addDining = async (slug, data) => {
+    if (!await persistCollectionItem('POST', 'dining', slug, data)) return false;
+    setDining((previous) => ({ ...previous, [slug]: data }));
+    return true;
+  };
+  const updateDining = async (slug, data) => {
+    const updated = { ...dining[slug], ...data };
+    if (!await persistCollectionItem('PUT', 'dining', slug, updated)) return false;
+    setDining((previous) => ({ ...previous, [slug]: updated }));
+    return true;
+  };
+  const deleteDining = async (slug) => {
+    if (!await persistCollectionItem('DELETE', 'dining', slug)) return false;
+    setDining((previous) => {
+      const next = { ...previous };
+      delete next[slug];
+      return next;
+    });
+    return true;
+  };
+
+  const addEvent = async (slug, data) => {
+    if (!await persistCollectionItem('POST', 'events', slug, data)) return false;
+    setEvents((previous) => ({ ...previous, [slug]: data }));
+    return true;
+  };
+  const updateEvent = async (slug, data) => {
+    const updated = { ...events[slug], ...data };
+    if (!await persistCollectionItem('PUT', 'events', slug, updated)) return false;
+    setEvents((previous) => ({ ...previous, [slug]: updated }));
+    return true;
+  };
+  const deleteEvent = async (slug) => {
+    if (!await persistCollectionItem('DELETE', 'events', slug)) return false;
+    setEvents((previous) => {
+      const next = { ...previous };
+      delete next[slug];
+      return next;
+    });
+    return true;
+  };
 
   // NOTICE ACTIONS
   const addNotice = (notice) => setNotices(prev => [...prev, { ...notice, id: Date.now() }]);
@@ -956,7 +1025,7 @@ export const HotelProvider = ({ children }) => {
   useEffect(() => {
     if (!settingsLoaded || !localStorage.getItem('adminToken')) return undefined;
     const payload = serializeSettings({
-      rooms, dining, events, footerSettings, gallery, notices, roomsHero, diningHero,
+      footerSettings, gallery, notices, roomsHero, diningHero,
       eventsHero, galleryHero, customAlbums, videosHero, contactHero, heroHighlightWords,
       bookingSuccessTitle, adminUser, diningSignatureFeatures, diningRatingTagline,
       locationSettings, companyDetails, adminSettings, emailSettings, homeContent,
@@ -974,7 +1043,7 @@ export const HotelProvider = ({ children }) => {
     }, 700);
     return () => clearTimeout(timeout);
   }, [
-    settingsLoaded, rooms, dining, events, footerSettings, gallery, notices,
+    settingsLoaded, footerSettings, gallery, notices,
     roomsHero, diningHero, eventsHero, galleryHero, customAlbums, videosHero,
     contactHero, heroHighlightWords, bookingSuccessTitle, adminUser,
     diningSignatureFeatures, diningRatingTagline, locationSettings, companyDetails,

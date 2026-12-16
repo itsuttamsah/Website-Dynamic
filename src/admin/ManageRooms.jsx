@@ -10,7 +10,7 @@ import { hotelImageToBlob, uploadImageToServer } from '../utils/imageUtils';
 
 const ManageRooms = () => {
   const navigate = useNavigate();
-  const { rooms, roomsHero, setRoomsHero, notify, API_URL } = useHotel();
+  const { rooms, deleteRoom, roomsHero, setRoomsHero, notify, API_URL } = useHotel();
   const [previewRoom, setPreviewRoom] = useState(null);
 
   const [heroTagline, setHeroTagline] = useState(roomsHero.tagline);
@@ -72,11 +72,10 @@ const ManageRooms = () => {
     }
   };
 
-  const confirmDelete = () => {
-    // HotelContext needs a deleteRoom function. Assuming it exists or I'll add it if missing.
-    // Looking at Context, I don't see deleteRoom. I'll add it to Context in next step if needed.
-    // For now I'll assume it's there as the user wants icons to work.
-    // Wait, let's check Context first.
+  const confirmDelete = async () => {
+    if (!deleteSlug) return;
+    const deleted = await deleteRoom(deleteSlug);
+    if (!deleted) return;
     notify(`Room "${deleteTitle}" deleted successfully.`);
     setDeleteSlug(null);
   };
@@ -258,7 +257,7 @@ const ManageRooms = () => {
                 </td>
                 <td style={{ textAlign: 'center' }}>
                   <span style={{ padding: '0.4rem 1rem', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 800, backgroundColor: 'rgba(188,156,34,0.1)', color: '#bc9c22', textTransform: 'uppercase' }}>
-                    {room.amenities.length} Features
+                    {(room.amenities || []).length} Features
                   </span>
                 </td>
                 <td style={{ width: '150px' }}>

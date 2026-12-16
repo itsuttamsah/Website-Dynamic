@@ -59,8 +59,10 @@ const ManageDining = () => {
     setDeleteTitle(title);
   };
 
-  const confirmDelete = () => {
-    deleteDining(deleteSlug);
+  const confirmDelete = async () => {
+    if (!deleteSlug) return;
+    const deleted = await deleteDining(deleteSlug);
+    if (!deleted) return;
     notify(`Restaurant "${deleteTitle}" deleted successfully.`);
     setDeleteSlug(null);
   };

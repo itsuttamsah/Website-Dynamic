@@ -59,13 +59,19 @@ const EventEditor = () => {
     }
   }, [slug, events, isEdit]);
 
-  const handleSave = () => {
-    if (isEdit) {
-      updateEvent(slug, formData);
-    } else {
-      const newSlug = formData.title.toLowerCase().replace(/\s+/g, '-');
-      addEvent(newSlug, formData);
+  const handleSave = async () => {
+    if (isLoading) return;
+    if (!formData.title.trim()) {
+      notify('Event category name is required.', 'error');
+      return;
     }
+
+    const newSlug = formData.title.trim().toLowerCase().replace(/\s+/g, '-');
+    const saved = isEdit
+      ? await updateEvent(slug, formData)
+      : await addEvent(newSlug, formData);
+    if (!saved) return;
+
     notify(`Event category ${isEdit ? 'updated' : 'added'} successfully!`);
     navigate('/admin/events');
   };

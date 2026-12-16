@@ -64,14 +64,20 @@ const RoomEditor = () => {
     }
   }, [slug, isEdit, rooms]);
 
-  const handleSave = () => {
-    if (isEdit) {
-      updateRoom(slug, formData);
-    } else {
-      const newSlug = formData.title.toLowerCase().replace(/\s+/g, '-');
-      addRoom(newSlug, formData);
+  const handleSave = async () => {
+    if (isLoading) return;
+    if (!formData.title.trim()) {
+      notify('Room title is required.', 'error');
+      return;
     }
-    notify('Room settings saved successfully!');
+
+    const newSlug = formData.title.trim().toLowerCase().replace(/\s+/g, '-');
+    const saved = isEdit
+      ? await updateRoom(slug, formData)
+      : await addRoom(newSlug, formData);
+    if (!saved) return;
+
+    notify(`Room ${isEdit ? 'updated' : 'added'} successfully!`);
     navigate('/admin/rooms');
   };
 
