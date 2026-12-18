@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useHotel } from '../context/HotelContext';
 import { Megaphone, X, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import './PromoBanner.css';
 
 const PromoBanner = () => {
   const { promoBanners } = useHotel();
@@ -51,23 +52,23 @@ const PromoBanner = () => {
       {/* TOP BARS - STACKED */}
       <div style={styles.topStack}>
         {activeTopBars.map(banner => (
-          <div key={banner.id} style={styles.topBar}>
-            <div className="container" style={styles.container}>
-              <div style={styles.content}>
-                <div style={styles.iconBox}>
+          <div key={banner.id} className="promo-banner__top-bar" style={styles.topBar}>
+            <div className="container promo-banner__container" style={styles.container}>
+              <div className="promo-banner__content" style={styles.content}>
+                <div className="promo-banner__icon" style={styles.iconBox}>
                   <Megaphone size={16} />
                 </div>
-                <p style={styles.message}>
-                  <strong style={{ color: 'var(--color-accent)', marginRight: '1rem', textTransform: 'uppercase' }}>{banner.title}</strong>
+                <p className="promo-banner__message" style={styles.message}>
+                  <strong className="promo-banner__title" style={{ color: 'var(--color-accent)', marginRight: '1rem', textTransform: 'uppercase' }}>{banner.title}</strong>
                   {banner.message}
                 </p>
                 {banner.link && (
-                  <Link to={banner.link} style={styles.link}>
+                  <Link to={banner.link} className="promo-banner__link" style={styles.link}>
                     Learn More <ArrowRight size={14} />
                   </Link>
                 )}
               </div>
-              <button onClick={() => closeTopBar(banner.id)} style={styles.closeBtn}>
+              <button onClick={() => closeTopBar(banner.id)} className="promo-banner__close" style={styles.closeBtn} aria-label="Close announcement">
                 <X size={18} />
               </button>
             </div>
@@ -77,39 +78,39 @@ const PromoBanner = () => {
 
       {/* MODAL - SINGLE (Most Recent Unseen) */}
       {activeModal && (
-        <div style={styles.modalOverlay} onClick={closeModal}>
+        <div className="promo-banner__overlay" style={styles.modalOverlay} onClick={closeModal}>
           {activeModal.image ? (
-            <div style={S.graphicModal} onClick={e => e.stopPropagation()}>
-              <button onClick={closeModal} style={S.graphicCloseBtn}>
+            <div className="promo-banner__graphic-modal" style={S.graphicModal} onClick={e => e.stopPropagation()}>
+              <button onClick={closeModal} className="promo-banner__graphic-close" style={S.graphicCloseBtn} aria-label="Close promotion">
                 <X size={18} strokeWidth={3} />
               </button>
               
               {activeModal.link ? (
-                <Link to={activeModal.link} onClick={closeModal} style={{ display: 'block', textDecoration: 'none' }}>
-                  <div style={S.graphicImgWrapper}>
+                <Link to={activeModal.link} onClick={closeModal} className="promo-banner__graphic-link" style={{ display: 'block', textDecoration: 'none' }}>
+                  <div className="promo-banner__graphic-image" style={S.graphicImgWrapper}>
                     <img src={activeModal.image} alt={activeModal.title} style={S.graphicImg} />
                   </div>
                   
-                  <div style={S.graphicContent}>
-                    <h3 style={S.graphicTitle}>{activeModal.title}</h3>
-                    <p style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
+                  <div className="promo-banner__graphic-content" style={S.graphicContent}>
+                    <h3 className="promo-banner__graphic-title" style={S.graphicTitle}>{activeModal.title}</h3>
+                    <p className="promo-banner__graphic-desc" style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
                   </div>
                 </Link>
               ) : (
                 <>
-                  <div style={S.graphicImgWrapper}>
+                  <div className="promo-banner__graphic-image" style={S.graphicImgWrapper}>
                     <img src={activeModal.image} alt={activeModal.title} style={S.graphicImg} />
                   </div>
                   
-                  <div style={S.graphicContent}>
-                    <h3 style={S.graphicTitle}>{activeModal.title}</h3>
-                    <p style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
+                  <div className="promo-banner__graphic-content" style={S.graphicContent}>
+                    <h3 className="promo-banner__graphic-title" style={S.graphicTitle}>{activeModal.title}</h3>
+                    <p className="promo-banner__graphic-desc" style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
                   </div>
                 </>
               )}
             </div>
           ) : (
-            <div style={styles.modal} onClick={e => e.stopPropagation()}>
+            <div className="promo-banner__modal" style={styles.modal} onClick={e => e.stopPropagation()}>
               <button onClick={closeModal} style={S.modalClose}>
                 <X size={24} />
               </button>
