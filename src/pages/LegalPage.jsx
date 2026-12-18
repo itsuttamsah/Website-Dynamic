@@ -1,6 +1,6 @@
-import React from 'react';
 import { useHotel } from '../context/HotelContext';
 import { useLocation } from 'react-router-dom';
+import { sanitizeRichText } from '../utils/sanitizeRichText';
 
 const LegalPage = () => {
   const { legalContent } = useHotel();
@@ -21,11 +21,11 @@ const LegalPage = () => {
       <section style={S.contentSection}>
         <div className="container">
           <div style={S.card}>
-            <div style={S.contentText}>
-              {data.content.split('\n').map((para, i) => (
-                <p key={i} style={S.paragraph}>{para}</p>
-              ))}
-            </div>
+            <div
+              className="legal-rich-content"
+              style={S.contentText}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichText(data.content) }}
+            />
             
             <div style={S.infoBox}>
               <h4 style={S.infoTitle}>Need Clarification?</h4>
@@ -80,9 +80,7 @@ const S = {
     lineHeight: '1.8',
     fontSize: '1.1rem',
     color: 'var(--color-text)',
-  },
-  paragraph: {
-    marginBottom: '1.5rem',
+    whiteSpace: 'pre-line',
   },
   infoBox: {
     marginTop: '4rem',

@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useHotel } from '../context/HotelContext';
 import { Megaphone, X, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './PromoBanner.css';
+import { sanitizeRichText } from '../utils/sanitizeRichText';
 
 const PromoBanner = () => {
   const { promoBanners } = useHotel();
@@ -93,7 +94,11 @@ const PromoBanner = () => {
                   
                   <div className="promo-banner__graphic-content" style={S.graphicContent}>
                     <h3 className="promo-banner__graphic-title" style={S.graphicTitle}>{activeModal.title}</h3>
-                    <p className="promo-banner__graphic-desc" style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
+                    <div
+                      className="promo-banner__graphic-desc promo-banner__rich-description"
+                      style={S.graphicDesc}
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichText(activeModal.description || activeModal.message) }}
+                    />
                   </div>
                 </Link>
               ) : (
@@ -104,7 +109,11 @@ const PromoBanner = () => {
                   
                   <div className="promo-banner__graphic-content" style={S.graphicContent}>
                     <h3 className="promo-banner__graphic-title" style={S.graphicTitle}>{activeModal.title}</h3>
-                    <p className="promo-banner__graphic-desc" style={S.graphicDesc}>{activeModal.description || activeModal.message}</p>
+                    <div
+                      className="promo-banner__graphic-desc promo-banner__rich-description"
+                      style={S.graphicDesc}
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichText(activeModal.description || activeModal.message) }}
+                    />
                   </div>
                 </>
               )}
@@ -118,9 +127,12 @@ const PromoBanner = () => {
                 <div style={S.modalIcon}>
                   <Megaphone size={40} />
                 </div>
-                <span style={S.modalTag}>Limited Time Offer</span>
                 <h2 style={S.modalTitle}>{activeModal.title}</h2>
-                <p style={S.modalDesc}>{activeModal.description || activeModal.message}</p>
+                <div
+                  className="promo-banner__rich-description"
+                  style={S.modalDesc}
+                  dangerouslySetInnerHTML={{ __html: sanitizeRichText(activeModal.description || activeModal.message) }}
+                />
                 {activeModal.link && (
                   <Link 
                     to={activeModal.link} 
@@ -128,7 +140,7 @@ const PromoBanner = () => {
                     className="btn btn-primary" 
                     style={S.modalBtn}
                   >
-                    Claim Offer Now
+                    Learn More
                   </Link>
                 )}
               </div>
@@ -143,7 +155,6 @@ const PromoBanner = () => {
 const S = {
   modalClose: { position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: 'var(--color-accent)', cursor: 'pointer', opacity: 0.6 },
   modalIcon: { color: 'var(--color-accent)', marginBottom: '2rem', display: 'flex', justifyContent: 'center' },
-  modalTag: { color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '3px', fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '1rem' },
   modalTitle: { fontSize: '2.2rem', fontFamily: 'var(--font-heading)', color: 'var(--color-text)', marginBottom: '1.5rem', fontWeight: 300 },
   modalDesc: { color: 'rgba(255,255,255,0.7)', lineHeight: '1.8', marginBottom: '2.5rem', fontSize: '1rem' },
   modalBtn: { padding: '1.2rem 3rem', letterSpacing: '2px', display: 'inline-block' },

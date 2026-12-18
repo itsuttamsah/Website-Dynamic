@@ -1,11 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useHotel } from '../context/HotelContext';
-import { 
-  ArrowLeft, Save, RotateCcw, Upload, Image as ImageIcon, 
-  CheckCircle, X, Info
-} from 'lucide-react';
+import { Image as ImageIcon, Info } from 'lucide-react';
 import { hotelImageToBlob, uploadImageToServer } from '../utils/imageUtils';
+import RichTextEditor from './RichTextEditor';
 
 
 const S = {
@@ -172,11 +170,11 @@ const BannerEditor = () => {
 
             <div style={S.formGroup}>
               <label style={S.label}>Description</label>
-              <textarea 
-                className="admin-hero-input"
+              <RichTextEditor
                 value={formData.description}
-                onChange={e => setFormData({ ...formData, description: e.target.value })}
-                style={{ minHeight: '80px' }}
+                onChange={description => setFormData({ ...formData, description })}
+                height={250}
+                placeholder="Add the information you want to share in this banner..."
               />
             </div>
 

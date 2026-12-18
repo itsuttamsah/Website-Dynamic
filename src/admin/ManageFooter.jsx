@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useHotel } from '../context/HotelContext';
+import RichTextEditor from './RichTextEditor';
 
 const ManageFooter = () => {
   const { footerContent, setFooterContent, legalContent, setLegalContent, notify } = useHotel();
@@ -184,12 +185,18 @@ const ManageFooter = () => {
                   value={tempLegal?.privacy?.title || ''} 
                   onChange={v => setTempLegal({...tempLegal, privacy: { ...(tempLegal?.privacy || {}), title: v }})} 
                 />
-                <FormGroup 
-                  label="Privacy Policy Body" 
-                  type="textarea"
-                  value={tempLegal?.privacy?.content || ''} 
-                  onChange={v => setTempLegal({...tempLegal, privacy: { ...(tempLegal?.privacy || {}), content: v }})} 
-                />
+                <div style={S.formGroup}>
+                  <label style={S.label}>Privacy Policy Body</label>
+                  <RichTextEditor
+                    value={tempLegal?.privacy?.content || ''}
+                    onChange={content => setTempLegal({
+                      ...tempLegal,
+                      privacy: { ...(tempLegal?.privacy || {}), content }
+                    })}
+                    height={350}
+                    placeholder="Write and format your privacy policy..."
+                  />
+                </div>
               </div>
               
               <div>
@@ -198,12 +205,18 @@ const ManageFooter = () => {
                   value={tempLegal?.terms?.title || ''} 
                   onChange={v => setTempLegal({...tempLegal, terms: { ...(tempLegal?.terms || {}), title: v }})} 
                 />
-                <FormGroup 
-                  label="Terms of Service Body" 
-                  type="textarea"
-                  value={tempLegal?.terms?.content || ''} 
-                  onChange={v => setTempLegal({...tempLegal, terms: { ...(tempLegal?.terms || {}), content: v }})} 
-                />
+                <div style={S.formGroup}>
+                  <label style={S.label}>Terms of Service Body</label>
+                  <RichTextEditor
+                    value={tempLegal?.terms?.content || ''}
+                    onChange={content => setTempLegal({
+                      ...tempLegal,
+                      terms: { ...(tempLegal?.terms || {}), content }
+                    })}
+                    height={350}
+                    placeholder="Write and format your terms of service..."
+                  />
+                </div>
               </div>
             </div>
           </div>
