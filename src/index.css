@@ -981,6 +981,98 @@ h6 {
   }
 }
 
+/* Mobile catalog cards: keep desktop grids, but allow touch scrolling on listings. */
+.mobile-carousel-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-card-carousel {
+    display: flex !important;
+    gap: 1rem !important;
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
+    padding: 0 1rem 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-card-carousel:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .mobile-card-carousel > .mobile-card-carousel__card {
+    flex: 0 0 min(86vw, 24rem);
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .mobile-card-carousel::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .mobile-card-carousel::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+  }
+
+  .room-listing-image,
+  .dining-listing-image,
+  .event-listing-image {
+    height: clamp(220px, 65vw, 300px) !important;
+  }
+
+  .room-listing-content,
+  .dining-listing-content,
+  .event-listing-content {
+    padding: 1.5rem !important;
+  }
+
+  .room-listing-content h3,
+  .dining-listing-content h2,
+  .event-listing-content h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .dining-listing-content .dining-listing-info {
+    flex-wrap: wrap;
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .dining-listing-content .dining-listing-description,
+  .event-listing-content .event-listing-description {
+    min-height: 0 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .event-listing-content .event-listing-features {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .mobile-carousel-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+}
+
 /* ==========================================================
    PROMO / NOTICE BANNER — Prevent horizontal overflow
    ========================================================== */

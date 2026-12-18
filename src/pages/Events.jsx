@@ -32,14 +32,14 @@ const Events = () => {
       {/* Events Showcase */}
       <section style={styles.showcaseSection}>
         <div className="container">
-          <div className="showcase-grid" style={styles.showcaseGrid}>
+          <div className="showcase-grid mobile-card-carousel" style={styles.showcaseGrid} tabIndex={0} aria-label="Event venues. Swipe horizontally to browse.">
             {eventList.map((item) => (
-              <div key={item.slug} style={styles.eventCard}>
-                <div style={{...styles.eventImage, backgroundImage: `url("${item.image}")`}}>
+              <div key={item.slug} className="mobile-card-carousel__card" style={styles.eventCard}>
+                <div className="event-listing-image" style={{...styles.eventImage, backgroundImage: `url("${item.image}")`}}>
                   <div style={styles.imageOverlay}></div>
                 </div>
                 
-                <div style={styles.eventCardContent}>
+                <div className="event-listing-content" style={styles.eventCardContent}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                     <span style={styles.categoryBadge}>{item.capacity}</span>
                   </div>
@@ -47,9 +47,9 @@ const Events = () => {
                   <h2 style={styles.eventTitle}>{item.title}</h2>
                   <p style={styles.eventSubtitle}>{item.subtitle}</p>
                   <div style={styles.divider}></div>
-                  <p style={styles.eventDescription}>{item.description}</p>
+                  <p className="event-listing-description" style={styles.eventDescription}>{item.description}</p>
                   
-                  <div style={styles.featuresList}>
+                  <div className="event-listing-features" style={styles.featuresList}>
                     {(item.features || []).map((feat, idx) => (
                       <div key={idx} style={styles.featureItem}>
                         <div style={styles.featureDot}></div>
@@ -67,6 +67,7 @@ const Events = () => {
               </div>
             ))}
           </div>
+          {eventList.length > 1 && <p className="mobile-carousel-hint" aria-hidden="true">Swipe to explore events <ArrowRight size={15} /></p>}
         </div>
       </section>
 

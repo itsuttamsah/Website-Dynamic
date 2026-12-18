@@ -36,17 +36,17 @@ const Rooms = () => {
       {/* ROOM LISTING SECTION */}
       <section style={styles.listSection}>
         <div className="container">
-          <div className="rooms-grid" style={styles.grid}>
+          <div className="rooms-grid mobile-card-carousel" style={styles.grid} tabIndex={0} aria-label="Room options. Swipe horizontally to browse.">
             {roomList.map((room) => (
-              <div key={room.slug} style={styles.roomCard}>
-                <div style={{...styles.roomImage, backgroundImage: `url("${room.image}")`}}>
+              <div key={room.slug} className="mobile-card-carousel__card" style={styles.roomCard}>
+                <div className="room-listing-image" style={{...styles.roomImage, backgroundImage: `url("${room.image}")`}}>
                     <div style={styles.priceTag}>
                         <span style={styles.priceLabel}>From</span>
                         <span style={styles.priceAmount}>${room.price}</span>
                         <span style={styles.priceUnit}>/ Night</span>
                     </div>
                 </div>
-                <div style={styles.roomContent}>
+                <div className="room-listing-content" style={styles.roomContent}>
                   <div style={styles.cardHeader}>
                     <h3 style={styles.roomTitle}>{room.title}</h3>
                   </div>
@@ -72,6 +72,7 @@ const Rooms = () => {
               </div>
             ))}
           </div>
+          {roomList.length > 1 && <p className="mobile-carousel-hint" aria-hidden="true">Swipe to explore rooms <ArrowRight size={15} /></p>}
         </div>
       </section>
     </div>

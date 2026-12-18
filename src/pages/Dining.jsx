@@ -34,14 +34,14 @@ const Dining = () => {
       {/* Dining Showcase */}
       <section style={styles.showcaseSection}>
         <div className="container">
-          <div className="showcase-grid" style={styles.showcaseGrid}>
+          <div className="showcase-grid mobile-card-carousel" style={styles.showcaseGrid} tabIndex={0} aria-label="Dining venues. Swipe horizontally to browse.">
             {diningList.map((item) => (
-              <div key={item.slug} style={styles.diningCard}>
-                <div style={{...styles.diningImage, backgroundImage: `url("${item.image}")`}}>
+              <div key={item.slug} className="mobile-card-carousel__card" style={styles.diningCard}>
+                <div className="dining-listing-image" style={{...styles.diningImage, backgroundImage: `url("${item.image}")`}}>
                   <div style={styles.imageOverlay}></div>
                 </div>
                 
-                <div style={styles.cardContent}>
+                <div className="dining-listing-content" style={styles.cardContent}>
                   <div style={styles.headerRow}>
                     <span style={styles.cuisineTag}>{item.cuisine || item.type}</span>
                     <div style={styles.rating}>
@@ -51,9 +51,9 @@ const Dining = () => {
                   
                   <h2 style={styles.diningTitle}>{item.title}</h2>
                   <div style={styles.goldDivider}></div>
-                  <p style={styles.diningDesc}>{item.description}</p>
+                  <p className="dining-listing-description" style={styles.diningDesc}>{item.description}</p>
                   
-                  <div style={styles.infoGrid}>
+                  <div className="dining-listing-info" style={styles.infoGrid}>
                     <div style={styles.infoItem}>
                       <Clock size={18} color="var(--color-accent)" />
                       <span>{item.hours}</span>
@@ -74,6 +74,7 @@ const Dining = () => {
               </div>
             ))}
           </div>
+          {diningList.length > 1 && <p className="mobile-carousel-hint" aria-hidden="true">Swipe to explore dining <ArrowRight size={15} /></p>}
         </div>
       </section>
 
